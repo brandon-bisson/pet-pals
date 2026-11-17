@@ -1,0 +1,39 @@
+name: PR Agent
+on:
+  pull_request:
+    branches: [dev]
+    types: [opened, reopened, ready_for_review]
+  issue_comment:
+jobs:
+  pr_agent_job:
+    if: ${{ github.event.sender.type != 'Bot' }}
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+      pull-requests: write
+      contents: write
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: PR Agent action step
+        uses: the-pr-agent/pr-agent@main
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+
+          # Force comparison against target PR base branch (dev)
+          PR_REQUESTER.TARGET_BRANCH: ${{ github.base_ref }}
+
+          # Model settings
+          config.model: "gemini/gemini-3.8-flash"
+          config.custom_model_max_tokens: 16384
+          config.fallback_models: '["gemini/gemini-3.5-flash-lite", "gemini/gemini-3.1-flash-lite", "gemini/gemini-3.6-flash"]'
+          GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+
+          # Custom review instructions
+          pr_reviewer.extra_instructions: "Focus on the code added, Typescript best practices, variable naming and code quality and bugs. Check for proper error handling. Ignore Auth implementation security and only mention bugs. Ignore workflow changes."
+          github_action_config.auto_review: "false"
+          github_action_config.auto_describe: "false"
+          github_action_config.auto_improve: "true"

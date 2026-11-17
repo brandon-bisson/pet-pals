@@ -1,0 +1,84 @@
+import db from '../connection'
+import { Pet, PetData, PetSuggestion } from '@models/pets'
+
+// Basic columns to select from the pets table
+const petColumns = [
+  'id',
+  'name',
+  'bio',
+  'species',
+  'breed',
+  'age',
+  'img_url as imgUrl',
+  'personality_tags as personalityTags',
+  'is_favourite as isFavourite',
+  'owner_id as ownerId',
+]
+
+/**
+ * Implemented: Random Pet Discovery
+ * Get random pets
+ */
+export async function getRandomPets(count: number) {
+  const randomPets = await db('pets')
+    .orderByRaw('RANDOM()')
+    .limit(count)
+    .select(...petColumns)
+  return randomPets as Pet[]
+}
+
+/**
+ * Feature 2 & 3: Home Page with Pet Carousel / Pet Search and Filtering
+ * Get all pets
+ */
+export async function getPets() {
+  return [] as Pet[]
+}
+
+/**
+ * Feature 4: Favouriting Pets
+ * Toggle favourite status for a pet
+ */
+export async function toggleFavourite(id: number, isFavourite: boolean) {
+  return
+}
+
+/**
+ * Feature 5: Pet Profile Page
+ * Get a pet by its ID
+ */
+export async function getPetById(id: number) {
+  return {} as Pet
+}
+
+/**
+ * Feature 8: Adopt Pet
+ * Set pending adoption status for a pet
+ */
+export async function adoptPetById(id: number) {
+  return
+}
+
+/**
+ * Feature 9: Create Pet Profile
+ * Add a new pet
+ */
+export async function addPet(petData: PetData) {
+  return 0 as number
+}
+
+/**
+ * Feature 10: Update Pet Profile
+ * Update an existing pet
+ */
+export async function updatePet(id: number, petData: PetData) {
+  return
+}
+
+/**
+ * Feature 11: Pet Profile Matching
+ * Find matching pets based on attributes
+ */
+export async function matchPets(id: number) {
+  return [] as PetSuggestion[]
+}

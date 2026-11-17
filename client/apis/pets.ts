@@ -1,0 +1,52 @@
+import request from 'superagent'
+import { Pet, PetData, PetSuggestion } from '@models/pets'
+
+const baseUrl = new URL('/api/v1/pets', document.baseURI)
+
+// Premade
+export async function getRandomPet(count: number) {
+  const url = `${baseUrl}/random`
+  const res = await request.get(url).query({ count })
+  return res.body as Pet[]
+}
+
+// Feature 2: Home Page with Pet Carousel and Feature 3: Pet Search and Filtering
+export async function getPets() {
+  // TODO: Implement this function
+  return [] as Pet[]
+}
+
+// Feature 4: Favouriting Pets
+export async function toggleFavourite(id: number, isFavourite: boolean) {
+  // TODO: Implement this function
+}
+
+// Feature 5: Pet Profile Page
+export async function getPetById(id: number) {
+  // TODO: Implement this function
+  return {} as Pet
+}
+
+// Feature 8: Adopt Pet
+export async function adoptPetById(id: number) {
+  // TODO: Implement this function
+  return
+}
+
+// Feature 9: Create Pet Profile
+export async function addPet(pet: PetData) {
+  // TODO: Implement this function
+  return 0 as number
+}
+
+// Feature 10: Update Pet Profile
+export async function updatePet(id: number, pet: PetData) {
+  // TODO: Implement this function
+  return
+}
+
+// Feature 11: Pet Profile Matching
+export async function getMatchingPets(id: number) {
+  // TODO: Implement this function
+  return [] as PetSuggestion[]
+}

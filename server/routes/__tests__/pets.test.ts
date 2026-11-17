@@ -1,0 +1,70 @@
+import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
+import request from 'supertest'
+import { StatusCodes } from 'http-status-codes'
+import connection from '../../db/connection.ts'
+import server from '../../server.ts'
+
+beforeAll(async () => {
+  await connection.migrate.latest()
+})
+
+beforeEach(async () => {
+  await connection.seed.run()
+})
+
+afterAll(async () => {
+  await connection.destroy()
+})
+
+describe('GET /random?count=', () => {
+  it('gets a random pet', async () => {
+    const count = 1
+    const res = await request(server)
+      .get('/api/v1/pets/random')
+      .query({ count })
+    expect(res.statusCode).toBe(200)
+    expect(res.body).toHaveLength(1)
+    expect(res.body).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: expect.any(Number),
+          name: expect.any(String),
+          bio: expect.any(String),
+          breed: expect.any(String),
+          age: expect.any(Number),
+          imgUrl: expect.any(String),
+          isFavourite: expect.any(Number), // Accepts 0 or 1 instead of Boolean
+          ownerId: expect.any(String),
+          personalityTags: expect.any(String),
+          species: expect.any(String),
+        }),
+      ]),
+    )
+  })
+
+  it('gets two random pets', async () => {
+    const count = 2
+    const res = await request(server)
+      .get('/api/v1/pets/random')
+      .query({ count })
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body).toHaveLength(2)
+    expect(res.body).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: expect.any(Number),
+          name: expect.any(String),
+          bio: expect.any(String),
+          breed: expect.any(String),
+          age: expect.any(Number),
+          imgUrl: expect.any(String),
+          isFavourite: expect.any(Number), // Accepts 0 or 1 instead of Boolean
+          ownerId: expect.any(String),
+          personalityTags: expect.any(String),
+          species: expect.any(String),
+        }),
+      ]),
+    )
+    expect(res.body[0].id).not.toBe(res.body[1].id) // Ensure unique pets
+  })
+})

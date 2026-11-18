@@ -13,6 +13,7 @@ const petColumns = [
   'personality_tags as personalityTags',
   'is_favourite as isFavourite',
   'owner_id as ownerId',
+  'adoption_status as adoptionStatus',
 ]
 
 /**

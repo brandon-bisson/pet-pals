@@ -12,6 +12,7 @@ export interface PetData {
 
 export interface Pet extends PetData {
   id: number
+  adoptionStatus: 'available' | 'pending'
   createdAt?: string
   updatedAt?: string
 }

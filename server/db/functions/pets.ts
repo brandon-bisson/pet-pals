@@ -48,7 +48,11 @@ export async function toggleFavourite(id: number, isFavourite: boolean) {
  * Get a pet by its ID
  */
 export async function getPetById(id: number) {
-  return {} as Pet
+  const pet = await db('pets')
+    .where({ id })
+    .select(...petColumns)
+    .first()
+  return pet as Pet | undefined
 }
 
 /**

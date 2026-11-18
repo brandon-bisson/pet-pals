@@ -147,4 +147,24 @@ describe('Adopt button', () => {
     const adopting = await screen.findByRole('button', { name: /adopting/i })
     expect(adopting).toBeDisabled()
   })
+
+  it('rolls back the button when adoption fails', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .get('/api/v1/pets/1')
+      .reply(200, availablePet)
+      .patch('/api/v1/pets/1')
+      .reply(400, { error: 'Bad request' })
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', { name: /adopt/i })
+
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    expect(await screen.findByText(/adoption failed/i)).toBeInTheDocument()
+    const adoptButton = screen.getByRole('button', { name: /^adopt$/i })
+    expect(adoptButton).toBeEnabled()
+  })
 })

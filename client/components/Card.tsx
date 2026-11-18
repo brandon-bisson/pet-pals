@@ -6,21 +6,22 @@ interface Props {
   onClick: () => void
 }
 
-// Simple starter component for the Card
 export default function Card({ pet, onClick }: Props) {
   return (
     <button
-      className="text-center p-4 border rounded shadow w-64"
+      className="w-full max-w-sm md:max-w-md text-center p-4 border rounded-lg shadow hover:shadow-lg"
       onClick={onClick}
     >
-      <h3>Pet Card Component</h3>
       <img
-        src={pet.imgUrl}
-        alt={pet.name}
-        className="w-full h-48 object-cover rounded-md mb-4"
+        src={pet.imgUrl || '/images/placeholder.png'} 
+        alt={pet.name ? `Photo of ${pet.name}` : 'Photo of a pet'}
+        className="w-full h-48 md:h-64 object-cover rounded-md mb-4"
       />
-      <h4>{pet.name}</h4>
-      <p>Placeholder! This component will display pet information</p>
+      <h3 className="text-xl font-bold">{pet.name || 'Unnamed pet'}</h3>
+      <p className="mt-2">{pet.bio || 'No bio yet.'}</p>
+      <p className="mt-2">
+        {pet.isFavourite ? '★ Favourite' : '☆ Not a favourite'}
+      </p>
     </button>
-  )
+  ) 
 }

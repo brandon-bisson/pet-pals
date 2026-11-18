@@ -13,15 +13,17 @@ export default function Card({ pet, onClick }: Props) {
       onClick={onClick}
     >
       <img
-        src={pet.imgUrl || '/images/placeholder.png'} 
-        alt={pet.name ? `Photo of ${pet.name}` : 'Photo of a pet'}
+        src={pet.imgUrl}
+        alt={pet.name}
         className="w-full h-48 md:h-64 object-cover rounded-md mb-4"
       />
-      <h3 className="text-xl font-bold">{pet.name || 'Unnamed pet'}</h3>
-      <p className="mt-2">{pet.bio || 'No bio yet.'}</p>
-      <p className="mt-2">
-        {pet.isFavourite ? '★ Favourite' : '☆ Not a favourite'}
+      <h3 className="text-xl font-bold">{pet.name}</h3>
+      <p className="text-sm text-gray-600">
+        {pet.species} · {pet.breed} · {pet.age} years old
       </p>
+      <p className="mt-2">{pet.bio}</p>
+      <p className="mt-2 text-sm italic">{pet.personalityTags}</p>
+      <p className="mt-2">{pet.isFavourite ? '★ Favourite' : '☆ Not a favourite'}</p>
     </button>
-  ) 
+  )
 }

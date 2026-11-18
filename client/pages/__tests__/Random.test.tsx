@@ -127,4 +127,27 @@ describe('Random pet rendering tests', () => {
     expect(error).toBeVisible()
     expect(scope.isDone()).toBe(true)
   })
+
+  it('loads a new pet when Refresh is clicked, without reloading the page', async () => {
+    // ARRANGE
+    const count = 1
+    const nextPet = { ...mockPet, id: 2, name: 'Lady Barksalot' }
+    const scope = nock('http://localhost:3000')
+      .get(`/api/v1/pets/random`)
+      .query({ count })
+      .reply(200, [mockPet])
+      .get(`/api/v1/pets/random`)
+      .query({ count })
+      .reply(200, [nextPet])
+
+    // ACT
+    const { user, ...screen } = renderRoute(`/random`)
+    await screen.findByText(mockPet.name)
+    await user.click(screen.getByRole('button', { name: 'Refresh' }))
+
+    // ASSERT
+    const name = await screen.findByText(nextPet.name)
+    expect(name).toBeInTheDocument()
+    expect(scope.isDone()).toBe(true)
+  })
 })

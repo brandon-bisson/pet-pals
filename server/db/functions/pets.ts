@@ -32,7 +32,9 @@ export async function getRandomPets(count: number) {
  * Get all pets
  */
 export async function getPets() {
-  return [] as Pet[]
+  const result = await db('pets')
+  console.log(result)
+  return result as Pet[]
 }
 
 /**

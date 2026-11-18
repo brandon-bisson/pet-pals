@@ -1,5 +1,6 @@
 import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
+import { AdoptButton } from '@/components/AdoptButton'
 import type { Pet } from '@models/pets'
 import { useParams } from 'react-router-dom'
 
@@ -33,6 +34,10 @@ function Pet() {
           onClick={() => {
             console.log('clicked pet!')
           }}
+        />
+        <AdoptButton
+          petId={examplePet.id}
+          adoptionStatus={examplePet.adoptionStatus}
         />
       </div>
     </>

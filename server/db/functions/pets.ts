@@ -36,11 +36,8 @@ export async function getPets() {
   const result = await db('pets')
     // .join('owners', 'owners.id', 'pets.owner_id')
     .select('*', 'img_url as imgUrl')
-  console.log(result)
   return result as Pet[]
 }
-
-getPets()
 
 /**
  * Feature 4: Favouriting Pets

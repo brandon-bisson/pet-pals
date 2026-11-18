@@ -21,7 +21,7 @@ export async function toggleFavourite(id: number, isFavourite: boolean) {
   // TODO: Implement this function
 }
 
-// Feature 5: Pet Profile Page
+
 export async function getPetById(id: number) {
   const url = `${baseUrl}/${id}`
   const res = await request.get(url)

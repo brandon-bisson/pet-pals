@@ -57,7 +57,13 @@ export async function getPetById(id: number) {
  * Set pending adoption status for a pet
  */
 export async function adoptPetById(id: number) {
-  return
+  await db('pets').where({ id }).update({ adoption_status: 'pending' })
+
+  const pet = await db('pets')
+    .where({ id })
+    .select(...petColumns)
+    .first()
+  return pet as Pet | undefined
 }
 
 /**

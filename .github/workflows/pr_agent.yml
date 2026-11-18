@@ -22,19 +22,20 @@ jobs:
         uses: the-pr-agent/pr-agent@main
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          ANTHROPIC.KEY: ${{ secrets.ANTHROPIC_API_KEY }}
 
           # Force comparison against target PR base branch (dev)
           PR_REQUESTER.TARGET_BRANCH: ${{ github.base_ref }}
 
           # Model settings
           config.model: "anthropic/claude-haiku-5-5"
-          config.custom_model_max_tokens: 16384
+          config.custom_model_max_tokens: 32000
           config.fallback_models: '["anthropic/claude-sonnet-5-5", "gemini/gemini-3.5-flash-lite", "gemini/gemini-3.1-flash-lite", "gemini/gemini-3.8-flash"]'
-          ANTHROPIC.API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
           GOOGLE_AI_STUDIO.GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
 
           # Custom review instructions
-          pr_reviewer.extra_instructions: "Focus on the code added, Typescript best practices, variable naming and code quality and bugs. Check for proper error handling. Ignore Auth implementation security and only mention bugs. Ignore workflow changes."
+          pr_code_suggestions.extra_instructions: "Focus on the code added, Typescript best practices, variable naming and code quality and bugs. Check for proper error handling. Ignore Auth implementation security and only mention bugs. Ignore workflow changes."
           github_action_config.auto_review: "false"
           github_action_config.auto_describe: "false"
           github_action_config.auto_improve: "true"

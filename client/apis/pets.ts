@@ -29,8 +29,9 @@ export async function getPetById(id: number) {
 
 // Feature 8: Adopt Pet
 export async function adoptPetById(id: number) {
-  // TODO: Implement this function
-  return
+  const url = `${baseUrl}/${id}`
+  const res = await request.patch(url)
+  return res.body as Pet
 }
 
 // Feature 9: Create Pet Profile

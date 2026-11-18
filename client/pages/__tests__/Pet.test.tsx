@@ -62,9 +62,7 @@ describe('Pet page tests', () => {
   it('should render an error message when things go wrong', async () => {
     // ARRANGE
     const petId = 999
-    nock('http://localhost:3000')
-      .get(`/api/v1/pets/${petId}`)
-      .reply(404)
+    nock('http://localhost:3000').get(`/api/v1/pets/${petId}`).reply(404)
 
     // ACT
     const screen = renderRoute(`/pets/${petId}`)
@@ -88,5 +86,45 @@ describe('Pet page tests', () => {
     // ASSERT
     const name = await screen.findByText(mockPet.name)
     expect(name).toBeInTheDocument()
+  })
+})
+
+describe('Adopt button', () => {
+  const availablePet = {
+    id: 1,
+    ownerId: 'owner1',
+    name: 'Sir Whiskers',
+    bio: 'A cat who loves to chase laser pointers and naps on keyboards.',
+    species: 'Cat',
+    breed: 'Ginger',
+    age: 3,
+    imgUrl: '/images/SirWhiskers.jpg',
+    personalityTags: 'playful,lazy,curious',
+    isFavourite: false,
+    adoptionStatus: 'available',
+  }
+  const pendingPet = { ...availablePet, adoptionStatus: 'pending' }
+
+  it('adopts a pet and shows pending adoption', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .get('/api/v1/pets/1')
+      .reply(200, availablePet)
+      .patch('/api/v1/pets/1')
+      .reply(200, pendingPet)
+      .get('/api/v1/pets/1')
+      .reply(200, pendingPet)
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', { name: /adopt/i })
+
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    const pending = await screen.findByRole('button', {
+      name: /pending adoption/i,
+    })
+    expect(pending).toBeDisabled()
   })
 })

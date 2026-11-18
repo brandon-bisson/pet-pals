@@ -18,7 +18,7 @@ const colours: Record<string, string> = {
 export default function Card({ pet, onClick }: Props) {
 	const [tilt, setTilt] = useState({ x: 0, y: 0 })
 	const colour = colours[pet.species.toLowerCase()] || '#c084fc'
-	const traits = pet.personalityTags.split(',')
+	const traits = pet.personalityTags.split(',').filter((tag) => tag)
 
 	const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
 		const box = e.currentTarget.getBoundingClientRect()
@@ -105,7 +105,7 @@ export default function Card({ pet, onClick }: Props) {
 					))}
 				</ul>
 
-				<p className="mt-4 text-sm text-slate-300">{pet.bio}</p>
+				<p className="mt-4 text-sm text-slate-300">{pet.bio || 'No bio yet.'}</p>
 			</button>
 		</div>
 	)

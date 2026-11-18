@@ -68,3 +68,9 @@ describe('GET /random?count=', () => {
     expect(res.body[0].id).not.toBe(res.body[1].id) // Ensure unique pets
   })
 })
+describe('GET /random?count=', () => {
+  it('can get pet by id', async () => {
+    const responce = await request(server).get('/api/v1/pets')
+    expect(responce.status).toBe(200)
+  })
+})

@@ -17,7 +17,7 @@ afterAll(async () => {
 describe('getPetById', () => {
   it('returns the pet with the matching id', async () => {
     // ARRANGE
-    // db is migrated (beforeAll) and seeded (beforeEach)
+
     const id = 1
 
     // ACT
@@ -30,7 +30,7 @@ describe('getPetById', () => {
 
   it('returns undefined when no pet matches', async () => {
     // ARRANGE
-    // pick an id that isn't in the seed data
+
     const id = 9999
 
     // ACT

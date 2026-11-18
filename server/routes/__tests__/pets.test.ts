@@ -68,3 +68,19 @@ describe('GET /random?count=', () => {
     expect(res.body[0].id).not.toBe(res.body[1].id) // Ensure unique pets
   })
 })
+
+describe('PATCH /:id', () => {
+  it('adopts a pet and returns the updated pet', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+
+    // ACT
+    const res = await request(server).patch(`/api/v1/pets/${id}`)
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.adoptionStatus).toBe('pending')
+  })
+})

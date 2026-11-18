@@ -68,9 +68,42 @@ describe('GET /random?count=', () => {
     expect(res.body[0].id).not.toBe(res.body[1].id) // Ensure unique pets
   })
 })
-describe('GET /random?count=', () => {
-  it('can get pet by id', async () => {
-    const responce = await request(server).get('/api/v1/pets')
-    expect(responce.status).toBe(200)
+
+describe('GET /:id', () => {
+  it('gets a pet by id', async () => {
+    // ARRANGE
+    const id = 1
+
+    // ACT
+    const res = await request(server).get(`/api/v1/pets/${id}`)
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body).toEqual(
+      expect.objectContaining({
+        id: 1,
+        name: expect.any(String),
+        bio: expect.any(String),
+        breed: expect.any(String),
+        age: expect.any(Number),
+        imgUrl: expect.any(String),
+        isFavourite: expect.any(Number),
+        ownerId: expect.any(String),
+        personalityTags: expect.any(String),
+        species: expect.any(String),
+      }),
+    )
+  })
+  it('returns 404 when the pet does not exist', async () => {
+    // ARRANGE
+    // pick an id that isn't in the seed data
+    const id = 9999
+
+    // ACT
+    const res = await request(server).get(`/api/v1/pets/${id}`)
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.NOT_FOUND)
+    expect(res.body.error).toBe('Pet not found')
   })
 })

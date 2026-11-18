@@ -1,6 +1,7 @@
 export interface PetData {
   ownerId: string
   name: string
+  petName: string
   bio: string
   species: string
   breed: string

@@ -11,6 +11,7 @@ const petColumns = [
   'age',
   'img_url as imgUrl',
   'personality_tags as personalityTags',
+  'pet_name as petName',
   'is_favourite as isFavourite',
   'owner_id as ownerId',
 ]
@@ -33,9 +34,13 @@ export async function getRandomPets(count: number) {
  */
 export async function getPets() {
   const result = await db('pets')
+    .join('owners', 'owners.id', 'pets.owner_id')
+    .select('*', 'name as pet_name')
   console.log(result)
   return result as Pet[]
 }
+
+getPets()
 
 /**
  * Feature 4: Favouriting Pets

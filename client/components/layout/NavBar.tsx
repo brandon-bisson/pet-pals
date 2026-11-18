@@ -8,6 +8,7 @@ import { Bars3Icon, XMarkIcon } from '@heroicons/react/24/outline'
 import { Fragment } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '@/components/Button.tsx'
+import { useAuth0 } from '@auth0/auth0-react'
 
 const links = [
   { name: 'Random', to: '/random' },
@@ -15,7 +16,33 @@ const links = [
   { name: 'Add Pet', to: '/add-pet' },
 ]
 
+const useIsAuthenticated = () => {
+  const { isAuthenticated } = useAuth0()
+  return isAuthenticated
+}
+interface Props {
+  children: React.ReactNode
+}
+export function IfAuthenticated(props: Props) {
+  const { children } = props
+  return useIsAuthenticated() ? <>{children}</> : null
+}
+
+export function IfNotAuthenticated(props: Props) {
+  const { children } = props
+  return !useIsAuthenticated() ? <>{children}</> : null
+}
+
 export default function NavBar() {
+  const { user, logout, loginWithRedirect } = useAuth0()
+
+  const handleSignOut = () => {
+    logout({ logoutParams: { returnTo: window.location.origin } })
+  }
+
+  const handleSignIn = () => {
+    loginWithRedirect()
+  }
   return (
     <Popover as="nav" className="bg-primary text-white relative">
       <div className="mx-auto max-w-7xl sm:px-2">
@@ -75,6 +102,16 @@ export default function NavBar() {
           </div>
         </div>
       </div>
+
+      <nav>
+        <IfAuthenticated>
+          <Button onClick={handleSignOut}>Sign out</Button>
+          {user && <p>Signed in as: {user?.nickname}</p>}
+        </IfAuthenticated>
+        <IfNotAuthenticated>
+          <Button onClick={handleSignIn}>Sign in</Button>
+        </IfNotAuthenticated>
+      </nav>
 
       {/* MOBILE */}
       <Transition

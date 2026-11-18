@@ -1,8 +1,17 @@
 import PageTitle from '@/components/PageTitle'
+import useGetPets from '@/hooks/use-pets'
 
 // This is the starter Home page component
 // This will be fully implemented in Feature 2
 function Home() {
+  const { data: pokemon, isPending, isError, error } = useGetPets()
+
+  if (isPending) {
+    return <h1>LOADING!</h1>
+  } else if (isError) {
+    return <p>No pets found! Error: {error.message}</p>
+  }
+
   return (
     <>
       <PageTitle title="PetPals Home" />

@@ -13,7 +13,8 @@ export async function getRandomPet(count: number) {
 // Feature 2: Home Page with Pet Carousel and Feature 3: Pet Search and Filtering
 export async function getPets() {
   // TODO: Implement this function
-  return [] as Pet[]
+  const res = await request.get(`${baseUrl}`)
+  return res.body as Pet[]
 }
 
 // Feature 4: Favouriting Pets

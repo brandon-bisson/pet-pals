@@ -16,6 +16,7 @@ const examplePet: Pet = {
   imgUrl: '/images/SirWhiskers.jpg',
   personalityTags: 'playful,lazy,curious',
   isFavourite: false,
+  adoptionStatus: 'available',
 }
 
 function Pet() {

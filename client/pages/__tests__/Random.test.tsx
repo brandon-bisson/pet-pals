@@ -25,6 +25,7 @@ const mockPet: Pet = {
   imgUrl: '/images/SirWhiskers.jpg',
   personalityTags: 'playful,lazy,curious',
   isFavourite: false,
+  adoptionStatus: 'available',
 }
 
 describe('Random pet rendering tests', () => {

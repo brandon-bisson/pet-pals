@@ -23,8 +23,9 @@ export async function toggleFavourite(id: number, isFavourite: boolean) {
 
 // Feature 5: Pet Profile Page
 export async function getPetById(id: number) {
-  // TODO: Implement this function
-  return {} as Pet
+  const url = `${baseUrl}/${id}`
+  const res = await request.get(url)
+  return res.body as Pet
 }
 
 // Feature 8: Adopt Pet

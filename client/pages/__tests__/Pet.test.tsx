@@ -127,4 +127,24 @@ describe('Adopt button', () => {
     })
     expect(pending).toBeDisabled()
   })
+
+  it('disables the button while adoption is pending', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .get('/api/v1/pets/1')
+      .reply(200, availablePet)
+      .patch('/api/v1/pets/1')
+      .delay(500)
+      .reply(200, pendingPet)
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', { name: /adopt/i })
+
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    const adopting = await screen.findByRole('button', { name: /adopting/i })
+    expect(adopting).toBeDisabled()
+  })
 })

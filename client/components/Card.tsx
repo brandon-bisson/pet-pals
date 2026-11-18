@@ -1,29 +1,112 @@
+import { useState, type MouseEvent } from 'react'
 import { Pet } from '@models/pets'
 
 interface Props {
-  key?: number
-  pet: Pet
-  onClick: () => void
+	key?: number
+	pet: Pet
+	onClick: () => void
+}
+
+const colours: Record<string, string> = {
+	dog: '#38bdf8',
+	cat: '#fbbf24',
+	bird: '#34d399',
+	rabbit: '#f472b6',
+	ferret: '#a78bfa',
 }
 
 export default function Card({ pet, onClick }: Props) {
-  return (
-    <button
-      className="w-full max-w-sm md:max-w-md text-center p-4 border rounded-lg shadow hover:shadow-lg"
-      onClick={onClick}
-    >
-      <img
-        src={pet.imgUrl}
-        alt={pet.name}
-        className="w-full h-48 md:h-64 object-cover rounded-md mb-4"
-      />
-      <h3 className="text-xl font-bold">{pet.name}</h3>
-      <p className="text-sm text-gray-600">
-        {pet.species} · {pet.breed} · {pet.age} years old
-      </p>
-      <p className="mt-2">{pet.bio}</p>
-      <p className="mt-2 text-sm italic">{pet.personalityTags}</p>
-      <p className="mt-2">{pet.isFavourite ? '★ Favourite' : '☆ Not a favourite'}</p>
-    </button>
-  )
+	const [tilt, setTilt] = useState({ x: 0, y: 0 })
+	const colour = colours[pet.species.toLowerCase()] || '#c084fc'
+	const traits = pet.personalityTags.split(',')
+
+	const handleMouseMove = (e: MouseEvent<HTMLButtonElement>) => {
+		const box = e.currentTarget.getBoundingClientRect()
+		const x = (e.clientX - box.left) / box.width - 0.5
+		const y = (e.clientY - box.top) / box.height - 0.5
+		setTilt({ x, y })
+	}
+
+	const handleMouseLeave = () => {
+		setTilt({ x: 0, y: 0 })
+	}
+
+	return (
+		<div className="group relative mt-24 w-full max-w-sm" style={{ perspective: '1000px' }}>
+			<div className="absolute inset-0 opacity-60">
+				<div
+					className="h-full w-full rounded-3xl blur-2xl motion-safe:animate-pulse"
+					style={{ backgroundColor: colour }}
+				/>
+			</div>
+
+			<button
+				onClick={onClick}
+				onMouseMove={handleMouseMove}
+				onMouseLeave={handleMouseLeave}
+				className="relative w-full rounded-3xl border-2 bg-slate-900 px-6 pb-6 pt-28 text-center text-white transition-transform duration-200 ease-out"
+				style={{
+					borderColor: colour,
+					transformStyle: 'preserve-3d',
+					transform: `rotateX(${-tilt.y * 20}deg) rotateY(${tilt.x * 20}deg)`,
+				}}
+			>
+				<div
+					className="pointer-events-none absolute inset-0 rounded-3xl"
+					style={{
+						background: `radial-gradient(circle at ${(tilt.x + 0.5) * 100}% ${(tilt.y + 0.5) * 100}%, rgba(255,255,255,0.18), transparent 60%)`,
+					}}
+				/>
+
+				<div
+					className="absolute inset-x-0 -top-20 flex justify-center"
+					style={{ transform: 'translateZ(60px)' }}
+				>
+					<img
+						src={pet.imgUrl}
+						alt={pet.name}
+						className="h-40 w-40 rounded-full border-4 object-cover transition duration-500 group-hover:-translate-y-3 group-hover:scale-110"
+						style={{ borderColor: colour, boxShadow: `0 0 30px ${colour}` }}
+					/>
+				</div>
+
+				<div style={{ transform: 'translateZ(40px)' }}>
+					<h3
+						className="text-3xl font-bold uppercase tracking-widest"
+						style={{ textShadow: `0 0 12px ${colour}` }}
+					>
+						{pet.name}
+					</h3>
+					<p className="text-sm uppercase tracking-widest" style={{ color: colour }}>
+						{pet.species} · {pet.breed} · {pet.age} years old
+					</p>
+					<p className="mt-2 inline-block rounded-full bg-black/40 px-3 py-1 text-xs">
+						{pet.isFavourite ? '★ Favourite' : '☆ Not a favourite'}
+					</p>
+				</div>
+
+				<p
+					className="mx-auto mt-4 w-28 rounded-full border py-1 text-xs font-bold uppercase tracking-widest"
+					style={{ borderColor: colour, boxShadow: `0 0 10px ${colour}` }}
+				>
+					Profile
+				</p>
+
+				<ul className="mt-3 text-left">
+					{traits.map((trait, index) => (
+						<li
+							key={trait}
+							className="flex items-center gap-3 border-b border-white/10 py-2 transition duration-500 group-hover:translate-x-2"
+							style={{ transitionDelay: `${index * 100}ms` }}
+						>
+							<span style={{ color: colour }}>✦</span>
+							{trait.trim()}
+						</li>
+					))}
+				</ul>
+
+				<p className="mt-4 text-sm text-slate-300">{pet.bio}</p>
+			</button>
+		</div>
+	)
 }

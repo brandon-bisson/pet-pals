@@ -155,8 +155,15 @@ router.patch('/:id/favourite', async (req, res) => {
  */
 router.patch('/:id', async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const id = Number(req.params.id)
+    const pet = await db.adoptPetById(id)
+
+    if (!pet) {
+      res.status(404).json({ error: 'Pet not found' })
+      return
+    }
+
+    res.json(pet)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)

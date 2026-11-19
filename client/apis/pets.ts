@@ -41,10 +41,10 @@ export async function addPet(pet: PetData) {
   return 0 as number
 }
 
-// Feature 10: Update Pet Profile
 export async function updatePet(id: number, pet: PetData) {
-  // TODO: Implement this function
-  return
+  const url = `${baseUrl}/${id}`
+  const res = await request.put(url).send(pet)
+  return res.body as Pet
 }
 
 // Feature 11: Pet Profile Matching

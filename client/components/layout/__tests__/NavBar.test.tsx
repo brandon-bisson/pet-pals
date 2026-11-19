@@ -30,4 +30,24 @@ describe('NavBar Authentication', () => {
       screen.queryByRole('button', { name: /sign out/i }),
     ).not.toBeInTheDocument()
   })
+
+  //signed in
+  it('shows sign out button and hides sign in button when logged in and signed-in-as is on screen', () => {
+    vi.mocked(useAuth0).mockReturnValue({
+      isAuthenticated: true,
+      loginWithRedirect: vi.fn(),
+      logout: vi.fn(),
+      user: { nickname: 'Dash' },
+    } as never)
+
+    const screen = renderRoute('/')
+
+    expect(
+      screen.getByRole('button', { name: /sign out/i }),
+    ).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /sign in/i }),
+    ).not.toBeInTheDocument()
+    expect(screen.getByText('Signed in as: Dash')).toBeInTheDocument()
+  })
 })

@@ -136,6 +136,7 @@ router.post(
     try {
       const age = Number(req.body.age)
       if (
+        !req.body.ownerId?.trim() ||
         !req.body.name?.trim() ||
         !req.body.breed?.trim() ||
         !req.body.bio?.trim() ||

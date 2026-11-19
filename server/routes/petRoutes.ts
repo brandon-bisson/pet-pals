@@ -34,7 +34,8 @@ router.get('/random', async (req, res) => {
 router.get('/', async (req, res) => {
   try {
     // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const pets = await db.getPets()
+    res.status(200).json(pets)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)

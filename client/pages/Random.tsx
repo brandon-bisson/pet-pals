@@ -16,6 +16,8 @@ function Random() {
 
   const randomPet = randomPets[0]
 
+  if (!randomPet) return <p>No pets found</p>
+
   const clickHandler = () => {
     navigate(`/pets/${randomPet.id}`)
   }

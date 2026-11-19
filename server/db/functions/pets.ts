@@ -13,6 +13,7 @@ const petColumns = [
   'personality_tags as personalityTags',
   'is_favourite as isFavourite',
   'owner_id as ownerId',
+  'adoption_status as adoptionStatus',
 ]
 
 /**
@@ -59,8 +60,20 @@ export async function getPetById(id: number) {
  * Feature 8: Adopt Pet
  * Set pending adoption status for a pet
  */
+/**
+ * Feature 8: Adopt Pet
+ * Set pending adoption status for a pet
+ */
 export async function adoptPetById(id: number) {
-  return
+  await db('pets')
+    .where({ id, adoption_status: 'available' })
+    .update({ adoption_status: 'pending' })
+
+  const pet = await db('pets')
+    .where({ id })
+    .select(...petColumns)
+    .first()
+  return pet as Pet | undefined
 }
 
 /**

@@ -3,41 +3,43 @@ import { useParams } from 'react-router-dom'
 import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
 import { usePet } from '@/hooks/use-pet'
+import { AdoptButton } from '@/components/AdoptButton'
 
 function Pet() {
-	const { id } = useParams()
-	const { data: pet, isPending, isError } = usePet(Number(id))
+  const { id } = useParams()
+  const { data: pet, isPending, isError } = usePet(Number(id))
 
-	if (isPending) {
-		return (
-			<>
-				<PageTitle title="Pet" />
-				<div className="justify-center flex">
-					<p>Loading pet...</p>
-				</div>
-			</>
-		)
-	}
+  if (isPending) {
+    return (
+      <>
+        <PageTitle title="Pet" />
+        <div className="justify-center flex">
+          <p>Loading pet...</p>
+        </div>
+      </>
+    )
+  }
 
-	if (isError || !pet) {
-		return (
-			<>
-				<PageTitle title="Pet" />
-				<div className="justify-center flex">
-					<p>Pet not found</p>
-				</div>
-			</>
-		)
-	}
+  if (isError || !pet) {
+    return (
+      <>
+        <PageTitle title="Pet" />
+        <div className="justify-center flex">
+          <p>Pet not found</p>
+        </div>
+      </>
+    )
+  }
 
-	return (
-		<>
-			<PageTitle title="Pet" /> 
-			<div className="justify-center flex">
-				<Card pet={pet} onClick={() => {}} />
-			</div>
-		</>
-	)
+  return (
+    <>
+      <PageTitle title="Pet" />
+      <div className="justify-center flex">
+        <Card pet={pet} onClick={() => {}} />
+        <AdoptButton petId={pet.id} adoptionStatus={pet.adoptionStatus} />
+      </div>
+    </>
+  )
 }
 
 export default Pet

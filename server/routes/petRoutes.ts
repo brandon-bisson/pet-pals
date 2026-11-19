@@ -162,8 +162,15 @@ router.patch('/:id/favourite', async (req, res) => {
  */
 router.patch('/:id', async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const id = Number(req.params.id)
+    if (!Number.isInteger(id)) {
+      res.status(400).json({ error: 'Invalid pet id' })
+      return
+    }
+
+    const pet = await db.adoptPetById(id)
+
+    res.json(pet)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)

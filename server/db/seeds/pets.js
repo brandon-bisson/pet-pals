@@ -17,6 +17,7 @@ export const seed = async function (knex) {
       img_url: '/images/SirWhiskers.jpg',
       personality_tags: 'playful,lazy,curious',
       is_favourite: false,
+      adoption_status: 'available',
     },
     {
       id: 2,
@@ -29,6 +30,7 @@ export const seed = async function (knex) {
       img_url: '/images/LadyBarkalot.jpg',
       personality_tags: 'loud,friendly,energetic',
       is_favourite: true,
+      adoption_status: 'available',
     },
     {
       id: 3,
@@ -41,6 +43,7 @@ export const seed = async function (knex) {
       img_url: '/images/LordNibbles.jpg',
       personality_tags: 'mischievous,clever,small',
       is_favourite: false,
+      adoption_status: 'available',
     },
     {
       id: 4,
@@ -53,6 +56,7 @@ export const seed = async function (knex) {
       img_url: '/images/CaptainFluffy.jpg',
       personality_tags: 'clumsy,energetic,cute',
       is_favourite: true,
+      adoption_status: 'available',
     },
     {
       id: 5,
@@ -65,6 +69,7 @@ export const seed = async function (knex) {
       img_url: '/images/PurrsALot.jpg',
       personality_tags: 'cuddly,inconvenient,affectionate',
       is_favourite: false,
+      adoption_status: 'available',
     },
     {
       id: 6,
@@ -77,6 +82,7 @@ export const seed = async function (knex) {
       img_url: '/images/HowlingHound.jpg',
       personality_tags: 'noisy,alert,dramatic',
       is_favourite: false,
+      adoption_status: 'available',
     },
     {
       id: 7,
@@ -89,6 +95,7 @@ export const seed = async function (knex) {
       img_url: '/images/PrincessPaws.jpg',
       personality_tags: 'regal,aloof,demanding',
       is_favourite: true,
+      adoption_status: 'available',
     },
     {
       id: 8,
@@ -101,6 +108,7 @@ export const seed = async function (knex) {
       img_url: '/images/MajorMischief.jpg',
       personality_tags: 'sneaky,playful,troublemaker',
       is_favourite: false,
+      adoption_status: 'available',
     },
     {
       id: 9,
@@ -113,6 +121,7 @@ export const seed = async function (knex) {
       img_url: '/images/CountClaws.jpg',
       personality_tags: 'tough,sweet,dramatic',
       is_favourite: true,
+      adoption_status: 'pending',
     },
   ])
 }

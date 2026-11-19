@@ -6,27 +6,28 @@ import { useAuth0 } from '@auth0/auth0-react'
 
 vi.mock('@auth0/auth0-react')
 
-
 afterEach(() => {
   vi.clearAllMocks()
 })
 
 //logged-out
 describe('NavBar Authentication', () => {
-it('shows sign in button and hides sign out button when logged out', () => {
-    
-//ARRANGE
-    vi.mocked(useAuth0).mockReturnValue(() => ({
-  isAuthenticated: false,
-  loginWithRedirect: vi.fn(),
-  logout: vi.fn() 
-  user: as { nickname: string } | undefind 
-    }))
-  //ACT
-const screen = renderRoute('/')
+  it('shows sign in button and hides sign out button when logged out', () => {
+    //ARRANGE
+    vi.mocked(useAuth0).mockReturnValue({
+      isAuthenticated: false,
+      loginWithRedirect: vi.fn(),
+      logout: vi.fn(),
+      user: undefined as { nickname?: string } | undefined,
+    } as never)
 
-  //ASSERT
+    //ACT
+    const screen = renderRoute('/')
 
-
-
-})})
+    //ASSERT
+    expect(screen.getByRole('button', { name: /sign in/i })).toBeInTheDocument()
+    expect(
+      screen.queryByRole('button', { name: /sign out/i }),
+    ).not.toBeInTheDocument()
+  })
+})

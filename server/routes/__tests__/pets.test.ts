@@ -69,6 +69,21 @@ describe('GET /random?count=', () => {
   })
 })
 
+describe('PATCH /:id', () => {
+  it('adopts a pet and returns the updated pet', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+
+    // ACT
+    const res = await request(server).patch(`/api/v1/pets/${id}`)
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.adoptionStatus).toBe('pending')
+  })
+})
 describe('GET /:id', () => {
   it('gets a pet by id', async () => {
     // ARRANGE
@@ -105,5 +120,28 @@ describe('GET /:id', () => {
     // ASSERT
     expect(res.statusCode).toBe(StatusCodes.NOT_FOUND)
     expect(res.body.error).toBe('Pet not found')
+  })
+})
+
+describe('GET', () => {
+  it('Gets all pets', async () => {
+    const res = await request(server).get(`/api/v1/pets`)
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: expect.any(Number),
+          name: expect.any(String),
+          bio: expect.any(String),
+          breed: expect.any(String),
+          age: expect.any(Number),
+          imgUrl: expect.any(String),
+          isFavourite: expect.any(Number),
+          ownerId: expect.any(String),
+          personalityTags: expect.any(String),
+          species: expect.any(String),
+        }),
+      ]),
+    )
   })
 })

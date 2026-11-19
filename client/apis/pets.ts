@@ -12,8 +12,8 @@ export async function getRandomPet(count: number) {
 
 // Feature 2: Home Page with Pet Carousel and Feature 3: Pet Search and Filtering
 export async function getPets() {
-  // TODO: Implement this function
-  return [] as Pet[]
+  const res = await request.get(`${baseUrl}`)
+  return res.body as Pet[]
 }
 
 // Feature 4: Favouriting Pets
@@ -30,8 +30,9 @@ export async function getPetById(id: number) {
 
 // Feature 8: Adopt Pet
 export async function adoptPetById(id: number) {
-  // TODO: Implement this function
-  return
+  const url = `${baseUrl}/${id}`
+  const res = await request.patch(url)
+  return res.body as Pet
 }
 
 // Feature 9: Create Pet Profile

@@ -29,15 +29,15 @@
     --input: 220, 13%, 91%;
 
     /* Pet-themed primary - Teal/Aqua */
-    --primary: 175, 74%, 37%;   /* #14b89a - bright teal */
+    --primary: 175, 74%, 37%; /* #14b89a - bright teal */
     --primary-foreground: 0, 0%, 100%;
 
     /* Pet-themed secondary - Coral Orange */
-    --secondary: 14, 89%, 65%;  /* #f58c59 - coral */
+    --secondary: 14, 89%, 65%; /* #f58c59 - coral */
     --secondary-foreground: 0, 0%, 100%;
 
     /* Pet-themed accent - Playful Yellow */
-    --accent: 43, 96%, 58%;     /* #f5c22b - sunflower yellow */
+    --accent: 43, 96%, 58%; /* #f5c22b - sunflower yellow */
     --accent-foreground: 215, 25%, 27%;
 
     /* Pet-themed destructive - Bright Red */
@@ -49,20 +49,20 @@
     --radius: 0.75rem;
 
     /* Pet-themed palette */
-    --pet-blue: #4fc3f7;       /* Sky blue */
-    --pet-green: #66bb6a;      /* Grass green */
-    --pet-orange: #ff9e80;     /* Soft orange */
-    --pet-pink: #f48fb1;       /* Soft pink */
-    --pet-purple: #b39ddb;     /* Lavender */
-    --pet-red: #ef5350;        /* Cherry red */
-    --pet-yellow: #ffee58;     /* Sunshine yellow */
-    --pet-brown: #8d6e63;      /* Dog brown */
-    --pet-cream: #fff8e1;      /* Cat cream */
+    --pet-blue: #4fc3f7; /* Sky blue */
+    --pet-green: #66bb6a; /* Grass green */
+    --pet-orange: #ff9e80; /* Soft orange */
+    --pet-pink: #f48fb1; /* Soft pink */
+    --pet-purple: #b39ddb; /* Lavender */
+    --pet-red: #ef5350; /* Cherry red */
+    --pet-yellow: #ffee58; /* Sunshine yellow */
+    --pet-brown: #8d6e63; /* Dog brown */
+    --pet-cream: #fff8e1; /* Cat cream */
   }
 
   .dark {
     /* Dark pet-themed background - Deep blue night */
-    --background: 215, 28%, 17%;  
+    --background: 215, 28%, 17%;
     --foreground: 210, 40%, 98%;
 
     --muted: 215, 27%, 25%;
@@ -78,15 +78,15 @@
     --input: 216, 34%, 30%;
 
     /* Dark mode primary - Moonlight Teal */
-    --primary: 175, 70%, 41%;   
+    --primary: 175, 70%, 41%;
     --primary-foreground: 0, 0%, 100%;
 
     /* Dark mode secondary - Deep Coral */
-    --secondary: 14, 70%, 50%;  
+    --secondary: 14, 70%, 50%;
     --secondary-foreground: 0, 0%, 100%;
 
     /* Dark mode accent - Gold */
-    --accent: 43, 90%, 50%;     
+    --accent: 43, 90%, 50%;
     --accent-foreground: 0, 0%, 0%;
 
     /* Dark mode destructive - Bright Red */
@@ -107,15 +107,76 @@
   }
 
   /* Remove default margin and padding */
-  html, body, div, span, h1, h2, h3, h4, h5, h6, p, 
-  blockquote, pre, a, abbr, address, cite, code, 
-  del, dfn, em, img, ins, kbd, q, s, samp, 
-  small, strong, sub, sup, var, b, i, dl, dt, dd, ol, ul, li, 
-  fieldset, form, label, legend, input, textarea, 
-  table, caption, tbody, tfoot, thead, tr, th, td, 
-  article, aside, canvas, details, figcaption, figure, 
-  footer, header, menu, nav, section, summary, 
-  time, mark, audio, video {
+  html,
+  body,
+  div,
+  span,
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6,
+  p,
+  blockquote,
+  pre,
+  a,
+  abbr,
+  address,
+  cite,
+  code,
+  del,
+  dfn,
+  em,
+  img,
+  ins,
+  kbd,
+  q,
+  s,
+  samp,
+  small,
+  strong,
+  sub,
+  sup,
+  var,
+  b,
+  i,
+  dl,
+  dt,
+  dd,
+  ol,
+  ul,
+  li,
+  fieldset,
+  form,
+  label,
+  legend,
+  input,
+  textarea,
+  table,
+  caption,
+  tbody,
+  tfoot,
+  thead,
+  tr,
+  th,
+  td,
+  article,
+  aside,
+  canvas,
+  details,
+  figcaption,
+  figure,
+  footer,
+  header,
+  menu,
+  nav,
+  section,
+  summary,
+  time,
+  mark,
+  audio,
+  video {
     margin: 0;
     padding: 0;
   }
@@ -125,7 +186,9 @@
     min-height: 100vh;
     text-rendering: optimizeSpeed;
     @apply bg-background text-foreground;
-    font-feature-settings: 'rlig' 1, 'calt' 1;
+    font-feature-settings:
+      'rlig' 1,
+      'calt' 1;
   }
 
   /* Make images easier to work with */
@@ -180,7 +243,7 @@
   .gradient-p-to-y {
     background-image: linear-gradient(225deg, #e4b781, #ffb86c);
   }
-  
+
   .text-balance {
     text-wrap: balance;
   }

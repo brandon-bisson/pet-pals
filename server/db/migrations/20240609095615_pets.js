@@ -14,6 +14,7 @@ export function up(knex) {
     table.text('img_url')
     table.text('personality_tags')
     table.boolean('is_favourite').defaultTo(false)
+    table.string('adoption_status').defaultTo('available')
     table.timestamps(true, true)
   })
 }

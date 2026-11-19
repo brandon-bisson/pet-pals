@@ -43,10 +43,11 @@ export default function AddPet() {
   ) {
     const { name, value } = evt.target
     setForm((prev) => ({ ...prev, [name]: value }))
+    setErrors((prev) => ({ ...prev, [name]: undefined }))
   }
 
   function handleFileChange(evt: React.ChangeEvent<HTMLInputElement>) {
-    if (evt.target.files) setFile(evt.target.files[0])
+    setFile(evt.target.files?.[0] ?? null)
   }
 
   function handleSubmit(evt: React.FormEvent<HTMLFormElement>) {

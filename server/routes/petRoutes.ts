@@ -11,7 +11,13 @@ const storage = multer.diskStorage({
   },
 })
 
-const upload = multer({ storage })
+const upload = multer({
+  storage,
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) cb(null, true)
+    else cb(new Error('Only image files are allowed'))
+  },
+})
 
 const router = express.Router()
 
@@ -107,38 +113,50 @@ router.get('/:id/matches', async (req, res) => {
     })
   }
 })
-
 /**
  * POST /api/v1/pets
  * Feature 9: Create Pet Profile
  * Add a new pet
  */
-router.post('/', upload.single('uploaded_file'), async (req, res) => {
-  try {
-    const petData = {
-      ownerId: req.body.ownerId,
-      name: req.body.name,
-      bio: req.body.bio,
-      species: req.body.species,
-      breed: req.body.breed,
-      age: Number(req.body.age),
-      imgUrl: req.file ? `/images/${req.file.filename}` : req.body.imgUrl,
-      personalityTags: req.body.personalityTags,
-      isFavourite: req.body.isFavourite === 'true',
-    }
+router.post(
+  '/',
+  (req, res, next) => {
+    upload.single('uploaded_file')(req, res, (err) => {
+      if (err) {
+        console.error(err instanceof Error ? err.message : err)
+        res.status(400).json({ error: 'Invalid image upload' })
+        return
+      }
+      next()
+    })
+  },
+  async (req, res) => {
+    try {
+      const petData = {
+        ownerId: req.body.ownerId,
+        name: req.body.name,
+        bio: req.body.bio,
+        species: req.body.species,
+        breed: req.body.breed,
+        age: Number(req.body.age),
+        imgUrl: req.file ? `/images/${req.file.filename}` : req.body.imgUrl,
+        personalityTags: req.body.personalityTags,
+        isFavourite: req.body.isFavourite === 'true',
+      }
 
-    const id = await db.addPet(petData)
-    const newPet = await db.getPetById(id)
-    res.status(201).json(newPet)
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message)
-    } else {
-      console.error('unknown error while adding Pet')
+      const id = await db.addPet(petData)
+      const newPet = await db.getPetById(id)
+      res.status(201).json(newPet)
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error(error.message)
+      } else {
+        console.error('unknown error while adding Pet')
+      }
+      res.status(500).json({ error: 'Failed to add Pet' })
     }
-    res.status(500).json({ error: 'Failed to add Pet' })
-  }
-})
+  },
+)
 
 /**
  * PUT /api/v1/pets/:id

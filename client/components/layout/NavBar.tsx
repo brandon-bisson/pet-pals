@@ -103,7 +103,7 @@ export default function NavBar() {
         </div>
       </div>
 
-      <nav>
+      <div>
         <IfAuthenticated>
           <Button onClick={handleSignOut}>Sign out</Button>
           {user && <p>Signed in as: {user?.nickname}</p>}
@@ -111,7 +111,7 @@ export default function NavBar() {
         <IfNotAuthenticated>
           <Button onClick={handleSignIn}>Sign in</Button>
         </IfNotAuthenticated>
-      </nav>
+      </div>
 
       {/* MOBILE */}
       <Transition

@@ -6,8 +6,9 @@ export default function useAdoptPet() {
 
   return useMutation({
     mutationFn: (id: number) => adoptPetById(id),
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ['pets'] })
+    onSuccess: (pet, id) => {
+      queryClient.setQueryData(['pets', id], pet)
+      return queryClient.invalidateQueries({ queryKey: ['pets'] })
     },
   })
 }

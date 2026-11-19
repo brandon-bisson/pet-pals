@@ -1,5 +1,17 @@
 import express from 'express'
 import * as db from '../db/functions/pets'
+import multer from 'multer'
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './public/images')
+  },
+  filename: (req, file, cb) => {
+    cb(null, `${Date.now()}-${file.originalname}`)
+  },
+})
+
+const upload = multer({ storage })
 
 const router = express.Router()
 
@@ -101,10 +113,23 @@ router.get('/:id/matches', async (req, res) => {
  * Feature 9: Create Pet Profile
  * Add a new pet
  */
-router.post('/', async (req, res) => {
+router.post('/', upload.single('uploaded_file'), async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const petData = {
+      ownerId: req.body.ownerId,
+      name: req.body.name,
+      bio: req.body.bio,
+      species: req.body.species,
+      breed: req.body.breed,
+      age: Number(req.body.age),
+      imgUrl: req.file ? `/images/${req.file.filename}` : req.body.imgUrl,
+      personalityTags: req.body.personalityTags,
+      isFavourite: req.body.isFavourite === 'true',
+    }
+
+    const id = await db.addPet(petData)
+    const newPet = await db.getPetById(id)
+    res.status(201).json(newPet)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)

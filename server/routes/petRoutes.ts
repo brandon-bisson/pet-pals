@@ -7,7 +7,8 @@ const storage = multer.diskStorage({
     cb(null, './public/images')
   },
   filename: (req, file, cb) => {
-    cb(null, `${Date.now()}-${file.originalname}`)
+    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')
+    cb(null, `${Date.now()}-${safeName}`)
   },
 })
 
@@ -113,6 +114,7 @@ router.get('/:id/matches', async (req, res) => {
     })
   }
 })
+
 /**
  * POST /api/v1/pets
  * Feature 9: Create Pet Profile
@@ -132,13 +134,25 @@ router.post(
   },
   async (req, res) => {
     try {
+      const age = Number(req.body.age)
+      if (
+        !req.body.name?.trim() ||
+        !req.body.breed?.trim() ||
+        !req.body.bio?.trim() ||
+        !Number.isInteger(age) ||
+        age < 0
+      ) {
+        res.status(400).json({ error: 'Invalid pet data' })
+        return
+      }
+
       const petData = {
         ownerId: req.body.ownerId,
         name: req.body.name,
         bio: req.body.bio,
         species: req.body.species,
         breed: req.body.breed,
-        age: Number(req.body.age),
+        age,
         imgUrl: req.file ? `/images/${req.file.filename}` : req.body.imgUrl,
         personalityTags: req.body.personalityTags,
         isFavourite: req.body.isFavourite === 'true',
@@ -212,6 +226,11 @@ router.patch('/:id', async (req, res) => {
     }
 
     const pet = await db.adoptPetById(id)
+
+    if (!pet) {
+      res.status(404).json({ error: 'Pet not found' })
+      return
+    }
 
     res.json(pet)
   } catch (error) {

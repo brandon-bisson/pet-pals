@@ -122,7 +122,6 @@ describe('GET /:id', () => {
     expect(res.body.error).toBe('Pet not found')
   })
 })
-
 describe('POST /', () => {
   it('adds a new pet and returns 201 with the pet', async () => {
     // ARRANGE
@@ -152,5 +151,16 @@ describe('POST /', () => {
         adoptionStatus: 'available',
       }),
     )
+  })
+
+  it('returns 400 when required fields are missing', async () => {
+    // ARRANGE
+    const req = request(server).post('/api/v1/pets').field('name', '')
+
+    // ACT
+    const res = await req
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.BAD_REQUEST)
   })
 })

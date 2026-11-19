@@ -1,31 +1,4 @@
-// // @vitest-environment jsdom
-
-// import { describe, it, expect } from 'vitest'
-// import nock from 'nock'
-// import { getPets } from '@/apis/pets'
-
-// describe('test the api client function', () => {
-//   it('will get call an api and return expected data', async () => {
-//     // arrange
-//     const pet = {
-//       name: 'bob the builder',
-//       id: 1,
-//       imgUrl: '/images/testImage',
-//       bio: 'a hard working character with a hammer',
-//     }
-
-//     // act
-//     nock('http://localhost:3000').get(`/api/v1/pets`).reply(200, [pet])
-
-//     const result = await getPets()
-
-//     // assert
-//     expect(result[0]).toEqual(pet)
-//     expect(result[0].name).toBe(pet.name)
-//     expect(result[0].bio).toBe(pet.bio)
-//     expect(result[0].imgUrl).toBe(pet.imgUrl)
-//   })
-// })
+// @vitest-environment jsdom
 
 import { describe, it, expect, beforeAll, vi, afterEach } from 'vitest'
 import nock from 'nock'

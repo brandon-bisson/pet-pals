@@ -1,5 +1,5 @@
 import PageTitle from '@/components/PageTitle'
-import useGetPets from '@/hooks/use-pets'
+import useGetPets from '@/hooks/use-get-pets'
 
 import 'slick-carousel/slick/slick.css'
 import 'slick-carousel/slick/slick-theme.css'

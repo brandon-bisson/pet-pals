@@ -41,7 +41,7 @@ export async function addPet(pet: PetData) {
   return 0 as number
 }
 
-export async function updatePet(id: number, pet: PetData) {
+export async function updatePet(id: number, pet: FormData) {
   const url = `${baseUrl}/${id}`
   const res = await request.put(url).send(pet)
   return res.body as Pet

@@ -19,6 +19,10 @@ export async function getPets() {
 // Feature 4: Favouriting Pets
 export async function toggleFavourite(id: number, isFavourite: boolean) {
   // TODO: Implement this function
+  const res = await request
+    .patch(`${baseUrl}/${id}/favourite`)
+    .send({ isFavourite })
+  return res.body
 }
 
 // Feature 5: Pet Profile Page

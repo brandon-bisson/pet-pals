@@ -4,6 +4,7 @@ import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
 import { usePet } from '@/hooks/use-pet'
 import { AdoptButton } from '@/components/AdoptButton'
+import { FavouriteButton } from '@/components/FavouriteButton'
 
 function Pet() {
   const { id } = useParams()
@@ -37,6 +38,7 @@ function Pet() {
       <div className="justify-center flex">
         <Card pet={pet} onClick={() => {}} />
         <AdoptButton petId={pet.id} adoptionStatus={pet.adoptionStatus} />
+        <FavouriteButton petId={pet.id} isFavourite={pet.isFavourite} />
       </div>
     </>
   )

@@ -51,4 +51,25 @@ describe('Add Pet form', () => {
     expect(await screen.findByText('Loki')).toBeInTheDocument()
     expect(scope.isDone()).toBe(true)
   })
+
+  it('shows validation errors when required fields are empty', async () => {
+    // ARRANGE
+    const scope = nock('http://localhost:3000')
+      .post('/api/v1/pets')
+      .reply(201, newPet)
+
+    const { user, ...screen } = renderRoute('/add-pet')
+
+    // ACT
+    await user.click(screen.getByRole('button', { name: /add pet/i }))
+
+    // ASSERT
+    expect(screen.getByText('Name is required')).toBeInTheDocument()
+    expect(screen.getByText('Breed is required')).toBeInTheDocument()
+    expect(screen.getByText('Bio is required')).toBeInTheDocument()
+    expect(
+      screen.getByText('Age must be a positive number'),
+    ).toBeInTheDocument()
+    expect(scope.isDone()).toBe(false)
+  })
 })

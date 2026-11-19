@@ -1,28 +1,68 @@
 import PageTitle from '@/components/PageTitle'
+import useGetPets from '@/hooks/use-get-pets'
+
+import 'slick-carousel/slick/slick.css'
+import 'slick-carousel/slick/slick-theme.css'
+
+import { useRef } from 'react'
+import Slider from 'react-slick'
 
 // This is the starter Home page component
 // This will be fully implemented in Feature 2
 function Home() {
+  const { data: pets, isPending, isError, error } = useGetPets()
+  const sliderRef = useRef<Slider | null>(null)
+
+  if (isPending) {
+    return <h1>LOADING!</h1>
+  } else if (isError) {
+    return <p>No pets found! Error: {error.message}</p>
+  }
+
+  const settings = {
+    arrows: false,
+    dots: true,
+    infinite: true,
+    speed: 500,
+    slidesToShow: 1,
+    slidesToScroll: 1,
+  }
+
   return (
     <>
-      <PageTitle title="PetPals Home" />
-      <div className="container mx-auto p-4">
-        <div className="text-center my-8">
-          <h2 className="text-2xl font-bold mb-4">Welcome to PetPals</h2>
-          <p className="text-gray-600 mb-8">
-            Discover and connect with amazing pets from around the community.
-          </p>
-        </div>
+      <PageTitle title="WELCOME TO HOME!" />
+      <div className="relative mx-auto max-w-4xl px-16">
+        <button
+          type="button"
+          aria-label="Previous slide"
+          onClick={() => sliderRef.current?.slickPrev()}
+          className="absolute left-2 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
+        >
+          ←
+        </button>
 
-        <div className="bg-gray-100 p-6 rounded-lg mb-8">
-          <h3 className="text-xl font-semibold mb-4">Features to implement:</h3>
-          <ul className="list-disc pl-6 space-y-2">
-            <li>Display featured pets on the homepage</li>
-            <li>Add search and filtering functionality</li>
-            <li>Implement pet favouriting system</li>
-            <li>Create browsing experience for pet discovery</li>
-          </ul>
-        </div>
+        <Slider ref={sliderRef} {...settings}>
+          {pets.map((pet) => (
+            <div key={pet.id}>
+              <img
+                src={pet.imgUrl}
+                alt={pet.name}
+                className="mx-auto w-full max-w-2xl"
+              />
+              <h1 className="text-center">{pet.name}</h1>
+              <p className="text-center">{pet.bio}</p>
+            </div>
+          ))}
+        </Slider>
+
+        <button
+          type="button"
+          aria-label="Next slide"
+          onClick={() => sliderRef.current?.slickNext()}
+          className="absolute right-2 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
+        >
+          →
+        </button>
       </div>
     </>
   )

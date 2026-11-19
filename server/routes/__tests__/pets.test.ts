@@ -84,6 +84,7 @@ describe('PATCH /:id', () => {
     expect(res.body.adoptionStatus).toBe('pending')
   })
 })
+
 describe('GET /:id', () => {
   it('gets a pet by id', async () => {
     // ARRANGE
@@ -109,6 +110,7 @@ describe('GET /:id', () => {
       }),
     )
   })
+
   it('returns 404 when the pet does not exist', async () => {
     // ARRANGE
     // pick an id that isn't in the seed data
@@ -122,6 +124,7 @@ describe('GET /:id', () => {
     expect(res.body.error).toBe('Pet not found')
   })
 })
+
 describe('POST /', () => {
   it('adds a new pet and returns 201 with the pet', async () => {
     // ARRANGE
@@ -162,5 +165,28 @@ describe('POST /', () => {
 
     // ASSERT
     expect(res.statusCode).toBe(StatusCodes.BAD_REQUEST)
+  })
+})
+
+describe('GET', () => {
+  it('Gets all pets', async () => {
+    const res = await request(server).get(`/api/v1/pets`)
+    expect(res.status).toBe(200)
+    expect(res.body).toEqual(
+      expect.arrayContaining([
+        expect.objectContaining({
+          id: expect.any(Number),
+          name: expect.any(String),
+          bio: expect.any(String),
+          breed: expect.any(String),
+          age: expect.any(Number),
+          imgUrl: expect.any(String),
+          isFavourite: expect.any(Number),
+          ownerId: expect.any(String),
+          personalityTags: expect.any(String),
+          species: expect.any(String),
+        }),
+      ]),
+    )
   })
 })

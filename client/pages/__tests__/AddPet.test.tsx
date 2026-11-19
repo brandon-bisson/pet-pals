@@ -72,4 +72,29 @@ describe('Add Pet form', () => {
     ).toBeInTheDocument()
     expect(scope.isDone()).toBe(false)
   })
+
+  it('shows an error and keeps form values when the image upload is rejected', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .post('/api/v1/pets')
+      .reply(400, { error: 'Invalid image' })
+
+    const { user, ...screen } = renderRoute('/add-pet')
+    const file = new File(['not really an image'], 'loki.jpg', {
+      type: 'image/jpeg',
+    })
+
+    // ACT
+    await user.type(screen.getByLabelText('Name'), 'Loki')
+    await user.type(screen.getByLabelText('Breed'), 'Pomeranian')
+    await user.clear(screen.getByLabelText('Age'))
+    await user.type(screen.getByLabelText('Age'), '8')
+    await user.type(screen.getByLabelText('Bio'), 'cute')
+    await user.upload(screen.getByLabelText('Image'), file)
+    await user.click(screen.getByRole('button', { name: /add pet/i }))
+
+    // ASSERT
+    expect(await screen.findByText(/failed to add pet/i)).toBeInTheDocument()
+    expect(screen.getByLabelText('Name')).toHaveValue('Loki')
+  })
 })

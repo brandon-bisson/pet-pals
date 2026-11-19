@@ -1,0 +1,32 @@
+//@vitest-environment jsdom
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { renderRoute } from '@/test/setup'
+import { within } from '@testing-library/react'
+import { useAuth0 } from '@auth0/auth0-react'
+
+vi.mock('@auth0/auth0-react')
+
+
+afterEach(() => {
+  vi.clearAllMocks()
+})
+
+//logged-out
+describe('NavBar Authentication', () => {
+it('shows sign in button and hides sign out button when logged out', () => {
+    
+//ARRANGE
+    vi.mocked(useAuth0).mockReturnValue(() => ({
+  isAuthenticated: false,
+  loginWithRedirect: vi.fn(),
+  logout: vi.fn() 
+  user: as { nickname: string } | undefind 
+    }))
+  //ACT
+const screen = renderRoute('/')
+
+  //ASSERT
+
+
+
+})})

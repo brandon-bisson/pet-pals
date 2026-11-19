@@ -67,9 +67,6 @@ describe('Add Pet form', () => {
     expect(screen.getByText('Name is required')).toBeInTheDocument()
     expect(screen.getByText('Breed is required')).toBeInTheDocument()
     expect(screen.getByText('Bio is required')).toBeInTheDocument()
-    expect(
-      screen.getByText('Age must be a positive number'),
-    ).toBeInTheDocument()
     expect(scope.isDone()).toBe(false)
   })
 

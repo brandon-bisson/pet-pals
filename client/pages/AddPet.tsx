@@ -25,8 +25,9 @@ function validate(form: PetData): Errors {
   if (!form.name.trim()) errors.name = 'Name is required'
   if (!form.breed.trim()) errors.breed = 'Breed is required'
   if (!form.bio.trim()) errors.bio = 'Bio is required'
-  if (!Number(form.age) || Number(form.age) < 0)
-    errors.age = 'Age must be a positive number'
+  const age = Number(form.age)
+  if (String(form.age).trim() === '' || !Number.isInteger(age) || age < 0)
+    errors.age = 'Age must be 0 or more'
   return errors
 }
 

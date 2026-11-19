@@ -18,17 +18,19 @@ afterEach(() => {
 })
 
 const mockPet: Pet = {
-	id: 1,
-	ownerId: 'owner1',
-	name: 'Sir Whiskers',
-	bio: 'A cat who loves to chase laser pointers and naps on keyboards.',
-	species: 'Cat',
-	breed: 'Ginger',
-	age: 3,
-	imgUrl: '/images/SirWhiskers.jpg',
-	personalityTags: 'playful,lazy,curious',
-	isFavourite: false,
+  id: 1,
+  ownerId: 'owner1',
+  name: 'Sir Whiskers',
+  bio: 'A cat who loves to chase laser pointers and naps on keyboards.',
+  species: 'Cat',
+  breed: 'Ginger',
+  age: 3,
+  imgUrl: '/images/SirWhiskers.jpg',
+  personalityTags: 'playful,lazy,curious',
+  isFavourite: false,
+  adoptionStatus: 'available',
 }
+
 
 describe('Update pet form', () => {
 	// EASY
@@ -74,22 +76,22 @@ describe('Update pet form', () => {
 		await waitFor(() => expect(putScope.isDone()).toBe(true))
 	})
 
-	// MEDIUM
-	it('shows a validation error when the name is empty', async () => {
-		// ARRANGE
-		const user = userEvent.setup()
-		nock('http://localhost:3000').get('/api/v1/pets/1').reply(200, mockPet)
+	  // MEDIUM
+  it('shows a validation error when the age is empty', async () => {
+    // ARRANGE
+    const user = userEvent.setup()
+    nock('http://localhost:3000').get('/api/v1/pets/1').reply(200, mockPet)
 
-		// ACT
-		const screen = renderRoute('/pets/1/edit')
-		const nameInput = await screen.findByLabelText('Name')
-		await user.clear(nameInput)
-		await user.click(screen.getByRole('button', { name: 'Save changes' }))
+    // ACT
+    const screen = renderRoute('/pets/1/edit')
+    const ageInput = await screen.findByLabelText('Age')
+    fireEvent.change(ageInput, { target: { value: '' } })
+    await user.click(screen.getByRole('button', { name: 'Save changes' }))
 
-		// ASSERT
-		const error = await screen.findByRole('alert')
-		expect(error).toHaveTextContent('Name is required')
-	})
+    // ASSERT
+    const error = await screen.findByRole('alert')
+    expect(error).toHaveTextContent('Age is required')
+  })
 
   // MEDIUM
   it('shows a validation error when the age is negative', async () => {

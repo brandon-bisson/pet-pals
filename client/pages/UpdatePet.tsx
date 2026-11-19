@@ -41,11 +41,15 @@ function UpdatePetForm({ pet }: Props) {
 	const updatePet = useUpdatePet()
 	const navigate = useNavigate()
 
-	const handleChange = (
+		const handleChange = (
 		e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>,
 	) => {
 		const { name, value } = e.target
-		setForm({ ...form, [name]: name === 'age' ? Number(value) : value })
+		if (name === 'age') {
+			setForm({ ...form, age: value === '' ? NaN : Number(value) })
+			return
+		}
+		setForm({ ...form, [name]: value })
 	}
 
 	const handleFavourite = (e: ChangeEvent<HTMLInputElement>) => {
@@ -53,7 +57,7 @@ function UpdatePetForm({ pet }: Props) {
 	}
 
 	const handleFileChange = (e: ChangeEvent<HTMLInputElement>) => {
-		if (e.target.files) setFile(e.target.files[0])
+		setFile(e.target.files?.[0] ?? null)
 	}
 
 	const handleSubmit = (e: FormEvent<HTMLFormElement>) => {
@@ -61,6 +65,10 @@ function UpdatePetForm({ pet }: Props) {
 
 		if (!form.name.trim()) {
 			setError('Name is required')
+			return
+		}
+		if (Number.isNaN(form.age)) {
+			setError('Age is required')
 			return
 		}
 		if (form.age < 0) {
@@ -120,13 +128,12 @@ function UpdatePetForm({ pet }: Props) {
 				onChange={handleChange}
 				className="rounded border p-2"
 			/>
-
 			<label htmlFor="age">Age</label>
 			<input
 				id="age"
 				name="age"
 				type="number"
-				value={form.age}
+				value={Number.isNaN(form.age) ? '' : form.age}
 				onChange={handleChange}
 				className="rounded border p-2"
 			/>

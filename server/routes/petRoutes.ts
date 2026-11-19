@@ -2,6 +2,14 @@ import express from 'express'
 import * as db from '../db/functions/pets'
 import multer from 'multer'
 
+import fs from 'node:fs/promises'
+
+async function removeUpload(file?: Express.Multer.File) {
+  if (file) await fs.unlink(file.path).catch(() => {})
+}
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
 const storage = multer.diskStorage({
   destination: (req, file, cb) => {
     cb(null, './public/images')
@@ -14,6 +22,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({
   storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith('image/')) cb(null, true)
     else cb(new Error('Only image files are allowed'))
@@ -144,19 +153,22 @@ router.post(
         !Number.isInteger(age) ||
         age < 0
       ) {
+        await removeUpload(req.file)
         res.status(400).json({ error: 'Invalid pet data' })
         return
       }
 
       const petData = {
-        ownerId: req.body.ownerId,
-        name: req.body.name,
-        bio: req.body.bio,
-        species: req.body.species,
-        breed: req.body.breed,
+        ownerId: str(req.body.ownerId),
+        name: str(req.body.name),
+        bio: str(req.body.bio),
+        species: str(req.body.species),
+        breed: str(req.body.breed),
         age,
-        imgUrl: req.file ? `/images/${req.file.filename}` : req.body.imgUrl,
-        personalityTags: req.body.personalityTags,
+        imgUrl: req.file
+          ? `/images/${req.file.filename}`
+          : str(req.body.imgUrl),
+        personalityTags: str(req.body.personalityTags),
         isFavourite: req.body.isFavourite === 'true',
       }
 
@@ -164,6 +176,7 @@ router.post(
       const newPet = await db.getPetById(id)
       res.status(201).json(newPet)
     } catch (error) {
+      await removeUpload(req.file)
       if (error instanceof Error) {
         console.error(error.message)
       } else {

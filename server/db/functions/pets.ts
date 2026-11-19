@@ -89,7 +89,7 @@ export async function addPet(petData: PetData) {
     species: petData.species,
     breed: petData.breed,
     age: petData.age,
-    img_url: petData.imgUrl,
+    img_url: petData.imgUrl || '/images/Default.webp',
     personality_tags: petData.personalityTags,
     is_favourite: petData.isFavourite,
   })

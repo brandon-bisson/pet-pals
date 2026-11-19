@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import connection from '../../connection.ts'
-import { getPetById, adoptPetById } from '../pets.ts'
+import { getPetById, adoptPetById, addPet } from '../pets.ts'
 
 beforeAll(async () => {
   await connection.migrate.latest()
@@ -53,5 +53,30 @@ describe('adoptPetById', () => {
     // ASSERT
     expect(pet?.id).toBe(1)
     expect(pet?.adoptionStatus).toBe('pending')
+  })
+})
+
+describe('addPet', () => {
+  it('adds a new pet to the database', async () => {
+    // ARRANGE
+    const newPet = {
+      ownerId: 'owner1',
+      name: 'Sergeant Snuffles',
+      bio: 'A guinea pig who squeaks at the fridge door.',
+      species: 'Guinea Pig',
+      breed: 'Abyssinian',
+      age: 2,
+      imgUrl: '/images/SergeantSnuffles.jpg',
+      personalityTags: 'vocal,hungry,cuddly',
+      isFavourite: false,
+    }
+
+    // ACT
+    const id = await addPet(newPet)
+
+    // ASSERT
+    const pet = await getPetById(id)
+    expect(pet?.name).toBe('Sergeant Snuffles')
+    expect(pet?.adoptionStatus).toBe('available')
   })
 })

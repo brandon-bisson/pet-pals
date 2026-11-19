@@ -35,7 +35,7 @@ export async function getRandomPets(count: number) {
 export async function getPets() {
   const result = await db('pets')
     // .join('owners', 'owners.id', 'pets.owner_id')
-    .select('*', 'img_url as imgUrl')
+    .select([...petColumns])
   return result as Pet[]
 }
 

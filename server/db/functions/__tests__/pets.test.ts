@@ -17,7 +17,7 @@ afterAll(async () => {
 describe('getPetById', () => {
   it('returns the pet with the matching id', async () => {
     // ARRANGE
-    // db is migrated (beforeAll) and seeded (beforeEach)
+
     const id = 1
 
     // ACT
@@ -26,6 +26,18 @@ describe('getPetById', () => {
     // ASSERT
     expect(pet?.id).toBe(1)
     expect(pet?.name).toEqual(expect.any(String))
+  })
+
+  it('returns undefined when no pet matches', async () => {
+    // ARRANGE
+
+    const id = 9999
+
+    // ACT
+    const pet = await getPetById(id)
+
+    // ASSERT
+    expect(pet).toBeUndefined()
   })
 })
 

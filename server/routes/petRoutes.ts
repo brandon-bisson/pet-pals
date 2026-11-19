@@ -163,12 +163,12 @@ router.patch('/:id/favourite', async (req, res) => {
 router.patch('/:id', async (req, res) => {
   try {
     const id = Number(req.params.id)
-    const pet = await db.adoptPetById(id)
-
-    if (!pet) {
-      res.status(404).json({ error: 'Pet not found' })
+    if (!Number.isInteger(id)) {
+      res.status(400).json({ error: 'Invalid pet id' })
       return
     }
+
+    const pet = await db.adoptPetById(id)
 
     res.json(pet)
   } catch (error) {

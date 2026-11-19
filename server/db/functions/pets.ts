@@ -60,8 +60,14 @@ export async function getPetById(id: number) {
  * Feature 8: Adopt Pet
  * Set pending adoption status for a pet
  */
+/**
+ * Feature 8: Adopt Pet
+ * Set pending adoption status for a pet
+ */
 export async function adoptPetById(id: number) {
-  await db('pets').where({ id }).update({ adoption_status: 'pending' })
+  await db('pets')
+    .where({ id, adoption_status: 'available' })
+    .update({ adoption_status: 'pending' })
 
   const pet = await db('pets')
     .where({ id })

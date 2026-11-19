@@ -1,5 +1,33 @@
 import express from 'express'
 import * as db from '../db/functions/pets'
+import multer from 'multer'
+
+import fs from 'node:fs/promises'
+
+async function removeUpload(file?: Express.Multer.File) {
+  if (file) await fs.unlink(file.path).catch(() => {})
+}
+
+const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
+
+const storage = multer.diskStorage({
+  destination: (req, file, cb) => {
+    cb(null, './public/images')
+  },
+  filename: (req, file, cb) => {
+    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')
+    cb(null, `${Date.now()}-${safeName}`)
+  },
+})
+
+const upload = multer({
+  storage,
+  limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
+  fileFilter: (req, file, cb) => {
+    if (file.mimetype.startsWith('image/')) cb(null, true)
+    else cb(new Error('Only image files are allowed'))
+  },
+})
 
 const router = express.Router()
 
@@ -102,19 +130,62 @@ router.get('/:id/matches', async (req, res) => {
  * Feature 9: Create Pet Profile
  * Add a new pet
  */
-router.post('/', async (req, res) => {
-  try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message)
-    } else {
-      console.error('unknown error while adding Pet')
+router.post(
+  '/',
+  (req, res, next) => {
+    upload.single('uploaded_file')(req, res, (err) => {
+      if (err) {
+        console.error(err instanceof Error ? err.message : err)
+        res.status(400).json({ error: 'Invalid image upload' })
+        return
+      }
+      next()
+    })
+  },
+  async (req, res) => {
+    try {
+      const age = Number(req.body.age)
+      if (
+        !req.body.ownerId?.trim() ||
+        !req.body.name?.trim() ||
+        !req.body.breed?.trim() ||
+        !req.body.bio?.trim() ||
+        !Number.isInteger(age) ||
+        age < 0
+      ) {
+        await removeUpload(req.file)
+        res.status(400).json({ error: 'Invalid pet data' })
+        return
+      }
+
+      const petData = {
+        ownerId: str(req.body.ownerId),
+        name: str(req.body.name),
+        bio: str(req.body.bio),
+        species: str(req.body.species),
+        breed: str(req.body.breed),
+        age,
+        imgUrl: req.file
+          ? `/images/${req.file.filename}`
+          : str(req.body.imgUrl),
+        personalityTags: str(req.body.personalityTags),
+        isFavourite: req.body.isFavourite === 'true',
+      }
+
+      const id = await db.addPet(petData)
+      const newPet = await db.getPetById(id)
+      res.status(201).json(newPet)
+    } catch (error) {
+      await removeUpload(req.file)
+      if (error instanceof Error) {
+        console.error(error.message)
+      } else {
+        console.error('unknown error while adding Pet')
+      }
+      res.status(500).json({ error: 'Failed to add Pet' })
     }
-    res.status(500).json({ error: 'Failed to add Pet' })
-  }
-})
+  },
+)
 
 /**
  * PUT /api/v1/pets/:id
@@ -174,6 +245,11 @@ router.patch('/:id', async (req, res) => {
     }
 
     const pet = await db.adoptPetById(id)
+
+    if (!pet) {
+      res.status(404).json({ error: 'Pet not found' })
+      return
+    }
 
     res.json(pet)
   } catch (error) {

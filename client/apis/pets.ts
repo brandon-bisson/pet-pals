@@ -40,15 +40,15 @@ export async function adoptPetById(id: number) {
 }
 
 // Feature 9: Create Pet Profile
-export async function addPet(pet: PetData) {
-  // TODO: Implement this function
-  return 0 as number
+export async function addPet(pet: FormData) {
+  const res = await request.post(baseUrl.toString()).send(pet)
+  return res.body as Pet
 }
 
-// Feature 10: Update Pet Profile
-export async function updatePet(id: number, pet: PetData) {
-  // TODO: Implement this function
-  return
+export async function updatePet(id: number, pet: FormData) {
+  const url = `${baseUrl}/${id}`
+  const res = await request.put(url).send(pet)
+  return res.body as Pet
 }
 
 // Feature 11: Pet Profile Matching

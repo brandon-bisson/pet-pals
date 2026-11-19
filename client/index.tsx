@@ -2,6 +2,7 @@ import { createRoot } from 'react-dom/client'
 import { RouterProvider, createBrowserRouter } from 'react-router-dom'
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query'
 import { ReactQueryDevtools } from '@tanstack/react-query-devtools'
+import { Auth0Provider } from '@auth0/auth0-react'
 
 import { routes } from '@/routes'
 
@@ -11,9 +12,18 @@ const queryClient = new QueryClient()
 
 document.addEventListener('DOMContentLoaded', () => {
   createRoot(document.getElementById('app') as HTMLElement).render(
-    <QueryClientProvider client={queryClient}>
-      <RouterProvider router={router} />
-      <ReactQueryDevtools />
-    </QueryClientProvider>
+    <Auth0Provider
+      domain="koanga-2026-josh.au.auth0.com"
+      clientId="ex2diQGUOLRxlgnpg5j9kRqtfHlEtG4V"
+      authorizationParams={{
+        redirect_uri: window.location.origin,
+        audience: 'https://petpals/api',
+      }}
+    >
+      <QueryClientProvider client={queryClient}>
+        <RouterProvider router={router} />
+        <ReactQueryDevtools />
+      </QueryClientProvider>
+    </Auth0Provider>,
   )
 })

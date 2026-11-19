@@ -122,3 +122,35 @@ describe('GET /:id', () => {
     expect(res.body.error).toBe('Pet not found')
   })
 })
+
+describe('POST /', () => {
+  it('adds a new pet and returns 201 with the pet', async () => {
+    // ARRANGE
+    // send as form fields, the same way the frontend form will
+    const req = request(server)
+      .post('/api/v1/pets')
+      .field('ownerId', 'owner1')
+      .field('name', 'Sergeant Snuffles')
+      .field('bio', 'A guinea pig who squeaks at the fridge door.')
+      .field('species', 'Guinea Pig')
+      .field('breed', 'Abyssinian')
+      .field('age', '2')
+      .field('imgUrl', '/images/SergeantSnuffles.jpg')
+      .field('personalityTags', 'vocal,hungry,cuddly')
+      .field('isFavourite', 'false')
+
+    // ACT
+    const res = await req
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.CREATED)
+    expect(res.body).toEqual(
+      expect.objectContaining({
+        id: expect.any(Number),
+        name: 'Sergeant Snuffles',
+        age: 2,
+        adoptionStatus: 'available',
+      }),
+    )
+  })
+})

@@ -11,8 +11,16 @@ export async function getRandomPet(count: number) {
 }
 
 // Feature 2: Home Page with Pet Carousel and Feature 3: Pet Search and Filtering
-export async function getPets() {
-  const res = await request.get(`${baseUrl}`)
+export async function getPets(criteria: PetSearchCriteria = {}) {
+  const query: Record<string, string | number | boolean> = {}
+  if (criteria.species) query.species = criteria.species
+  if (criteria.breed) query.breed = criteria.breed
+  if (criteria.age !== undefined) query.age = criteria.age
+  if (criteria.isFavourite !== undefined) {
+    query.isFavourite = criteria.isFavourite
+  }
+
+  const res = await request.get(`${baseUrl}`).query(query)
   return res.body as Pet[]
 }
 

@@ -15,8 +15,13 @@ function Home() {
 
   if (isPending) {
     return <h1>LOADING!</h1>
-  } else if (isError) {
-    return <p>No pets found! Error: {error.message}</p>
+  }
+
+  if (isError) {
+    return <p>Failed to load pets. Error: {error.message}</p>
+  }
+  if (pets.length === 0) {
+    return <p>No pets found.</p>
   }
 
   const settings = {

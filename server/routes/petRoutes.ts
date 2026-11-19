@@ -183,4 +183,28 @@ router.patch('/:id', async (req, res) => {
   }
 })
 
+router.patch('/:id/is_favourite', async (req, res) => {
+  try {
+    const id = Number(req.params.id)
+    const isFavourite = req.body.is_favourite
+    if (!Number.isInteger(id)) {
+      res.status(400).json({ error: 'Invalid pet id' })
+      return
+    }
+
+    const status = await db.toggleFavourite(id, isFavourite)
+
+    res.json(status)
+  } catch (error) {
+    if (error instanceof Error) {
+      console.error(error.message)
+    } else {
+      console.error('unknown error')
+    }
+    res.status(500).json({
+      error: `Something went wrong.`,
+    })
+  }
+})
+
 export default router

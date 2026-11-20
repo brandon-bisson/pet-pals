@@ -71,17 +71,17 @@ export default function Card({ pet, onClick }: Props) {
         <div
           className="absolute inset-x-0 -top-20 flex justify-center"
           style={{ transform: 'translateZ(60px)' }}
-          > 
+        >
           <img
             src={pet.imgUrl}
-                       alt={`${pet.name}, a ${pet.breed.toLowerCase()} ${pet.species.toLowerCase()}`}
+            alt={`${pet.name}, a ${pet.breed.toLowerCase()} ${pet.species.toLowerCase()}`}
             className="h-40 w-40 rounded-full border-4 object-cover transition duration-500 group-hover:-translate-y-3 group-hover:scale-110"
             style={{ borderColor: colour, boxShadow: `0 0 30px ${colour}` }}
           />
         </div>
 
         <div style={{ transform: 'translateZ(40px)' }}>
-                    <h2
+          <h2
             className="text-3xl font-bold uppercase tracking-widest"
             style={{ textShadow: `0 0 12px ${colour}` }}
           >

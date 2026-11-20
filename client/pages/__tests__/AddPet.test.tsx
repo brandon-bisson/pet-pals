@@ -42,10 +42,10 @@ describe('Add Pet form', () => {
     // ACT
     await user.type(screen.getByLabelText('Name'), 'Loki')
     await user.type(screen.getByLabelText('Breed'), 'Pomeranian')
-    await user.clear(screen.getByLabelText('Age'))
-    await user.type(screen.getByLabelText('Age'), '8')
-    await user.type(screen.getByLabelText('Bio'), 'cute')
-    await user.click(screen.getByRole('button', { name: /add pet/i }))
+    await user.clear(screen.getByLabelText('Age (years)'))
+    await user.type(screen.getByLabelText('Age (years)'), '8')
+    await user.type(screen.getByLabelText('About your pet'), 'cute')
+    await user.click(screen.getByRole('button', { name: /add my pet/i }))
 
     // ASSERT
     expect(await screen.findByText('Loki')).toBeInTheDocument()
@@ -61,12 +61,18 @@ describe('Add Pet form', () => {
     const { user, ...screen } = renderRoute('/add-pet')
 
     // ACT
-    await user.click(screen.getByRole('button', { name: /add pet/i }))
+    await user.click(screen.getByRole('button', { name: /add my pet/i }))
 
     // ASSERT
-    expect(screen.getByText('Name is required')).toBeInTheDocument()
-    expect(screen.getByText('Breed is required')).toBeInTheDocument()
-    expect(screen.getByText('Bio is required')).toBeInTheDocument()
+    expect(screen.getByText('Please add a name.')).toBeInTheDocument()
+    expect(screen.getByText('Please add a breed.')).toBeInTheDocument()
+    expect(
+      screen.getByText('Please tell us a bit about your pet.'),
+    ).toBeInTheDocument()
+    expect(screen.getByLabelText('Name')).toHaveAttribute(
+      'aria-invalid',
+      'true',
+    )
     expect(scope.isDone()).toBe(false)
   })
 
@@ -84,14 +90,16 @@ describe('Add Pet form', () => {
     // ACT
     await user.type(screen.getByLabelText('Name'), 'Loki')
     await user.type(screen.getByLabelText('Breed'), 'Pomeranian')
-    await user.clear(screen.getByLabelText('Age'))
-    await user.type(screen.getByLabelText('Age'), '8')
-    await user.type(screen.getByLabelText('Bio'), 'cute')
-    await user.upload(screen.getByLabelText('Image'), file)
-    await user.click(screen.getByRole('button', { name: /add pet/i }))
+    await user.clear(screen.getByLabelText('Age (years)'))
+    await user.type(screen.getByLabelText('Age (years)'), '8')
+    await user.type(screen.getByLabelText('About your pet'), 'cute')
+    await user.upload(screen.getByLabelText('Photo (optional)'), file)
+    await user.click(screen.getByRole('button', { name: /add my pet/i }))
 
     // ASSERT
-    expect(await screen.findByText(/failed to add pet/i)).toBeInTheDocument()
+    expect(await screen.findByRole('alert')).toHaveTextContent(
+      /couldn't add your pet/i,
+    )
     expect(screen.getByLabelText('Name')).toHaveValue('Loki')
   })
 })

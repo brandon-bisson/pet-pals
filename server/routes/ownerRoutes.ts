@@ -38,10 +38,6 @@ router.get('/:id/pets', async (req, res) => {
     const id = req.params.id
     const pets = await getPetsByOwnerId(id)
 
-    if (pets.length === 0) {
-      return res.status(404).json({ error: 'No pets found for this owner' })
-    }
-
     res.status(200).json(pets)
   } catch (error) {
     if (error instanceof Error) {

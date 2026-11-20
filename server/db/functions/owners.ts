@@ -17,8 +17,22 @@ export async function getOwnerById(id: string): Promise<Owner> {
 
 /**
  * Feature 7: Owner Page
- * TODO: Get pets by owner ID
+ * Get pets by owner ID
  */
-export async function getPetsByOwnerId(ownerId: string) {
-  return [] as Pet[]
+export async function getPetsByOwnerId(ownerId: string): Promise<Pet[]> {
+  return db('pets')
+    .where({ owner_id: ownerId })
+    .select(
+      'id',
+      'name',
+      'bio',
+      'species',
+      'breed',
+      'age',
+      'img_url as imgUrl',
+      'personality_tags as personalityTags',
+      'is_favourite as isFavourite',
+      'owner_id as ownerId',
+      'adoption_status as adoptionStatus',
+    )
 }

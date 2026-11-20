@@ -1,8 +1,26 @@
-import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterAll,
+  vi,
+} from 'vitest'
 import request from 'supertest'
 import { StatusCodes } from 'http-status-codes'
 import connection from '../../db/connection.ts'
 import server from '../../server.ts'
+
+import { uploadImage } from '../../lib/cloudinary.ts'
+
+vi.mock('../../lib/cloudinary.ts', () => ({
+  uploadImage: vi.fn(async () => ({
+    url: 'https://res.cloudinary.com/demo/image/upload/petpals/test.png',
+    publicId: 'petpals/test',
+  })),
+  deleteImage: vi.fn(async () => {}),
+}))
 
 beforeAll(async () => {
   await connection.migrate.latest()
@@ -190,14 +208,44 @@ describe('POST /', () => {
   })
 
   it('returns 400 when required fields are missing', async () => {
-    // ARRANGE
-    const req = request(server).post('/api/v1/pets').field('name', '')
-
-    // ACT
-    const res = await req
-
-    // ASSERT
+    const res = await request(server).post('/api/v1/pets').field('name', '')
     expect(res.statusCode).toBe(StatusCodes.BAD_REQUEST)
+  })
+
+  it('uploads the image to cloudinary and saves its url', async () => {
+    vi.mocked(uploadImage).mockClear()
+    const res = await request(server)
+      .post('/api/v1/pets')
+      .field('ownerId', 'owner1')
+      .field('name', 'Sergeant Snuffles')
+      .field('bio', 'A guinea pig who squeaks at the fridge door.')
+      .field('species', 'Guinea Pig')
+      .field('breed', 'Abyssinian')
+      .field('age', '2')
+      .attach('uploaded_file', Buffer.from('fake image'), {
+        filename: 'snuffles.png',
+        contentType: 'image/png',
+      })
+
+    expect(res.statusCode).toBe(StatusCodes.CREATED)
+    expect(uploadImage).toHaveBeenCalledOnce()
+    expect(res.body.imgUrl).toBe(
+      'https://res.cloudinary.com/demo/image/upload/petpals/test.png',
+    )
+  })
+
+  it('does not upload the image when validation fails', async () => {
+    vi.mocked(uploadImage).mockClear()
+    const res = await request(server)
+      .post('/api/v1/pets')
+      .field('name', '')
+      .attach('uploaded_file', Buffer.from('fake image'), {
+        filename: 'snuffles.png',
+        contentType: 'image/png',
+      })
+
+    expect(res.statusCode).toBe(StatusCodes.BAD_REQUEST)
+    expect(uploadImage).not.toHaveBeenCalled()
   })
 })
 

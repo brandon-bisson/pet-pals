@@ -124,4 +124,10 @@ export const seed = async function (knex) {
       adoption_status: 'pending',
     },
   ])
+  // Postgres: move the id counter past the seeded ids
+  if (knex.client.config.client === 'pg') {
+    await knex.raw(
+      "SELECT setval(pg_get_serial_sequence('pets', 'id'), (SELECT MAX(id) FROM pets))",
+    )
+  }
 }

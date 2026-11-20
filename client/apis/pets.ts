@@ -1,5 +1,5 @@
 import request from 'superagent'
-import { Pet, PetData, PetSuggestion } from '@models/pets'
+import { Pet, PetData, PetSuggestion, PetSearchCriteria } from '@models/pets'
 
 const baseUrl = new URL('/api/v1/pets', document.baseURI)
 

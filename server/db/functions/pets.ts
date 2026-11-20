@@ -36,7 +36,7 @@ export async function getPets(criteria: PetSearchCriteria = {}) {
   let query = db('pets')
 
   if (criteria.species) {
-    query = query.where('species', criteria.species)
+    query = query.whereRaw('LOWER(species) = LOWER(?)', [criteria.species])
   }
 
   if (criteria.breed) {

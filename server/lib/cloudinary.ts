@@ -19,5 +19,7 @@ export function uploadImage(file: Express.Multer.File) {
 }
 
 export async function deleteImage(publicId: string) {
-  await cloudinary.uploader.destroy(publicId).catch(() => {})
+  await cloudinary.uploader.destroy(publicId).catch((error) => {
+    console.error('Failed to delete image from Cloudinary', error)
+  })
 }

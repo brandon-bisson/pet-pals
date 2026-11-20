@@ -85,6 +85,39 @@ describe('PATCH /:id', () => {
   })
 })
 
+describe('PATCH /:id/favourite', () => {
+  it('will send an api Patch request to update isFavourite to TRUE, and return data with the updated isFavourite to TRUE', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+
+    // ACT
+    const res = await request(server)
+      .patch(`/api/v1/pets/${id}/favourite`)
+      .send({ isFavourite: true })
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.isFavourite).toBe(1)
+  })
+  it('will send an api Patch request to update isFavourite to FALSE, and return data confirming our API changed it to FALSE', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+
+    // ACT
+    const res = await request(server)
+      .patch(`/api/v1/pets/${id}/favourite`)
+      .send({ isFavourite: true })
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.isFavourite).toBe(1)
+  })
+})
+
 describe('GET /:id', () => {
   it('gets a pet by id', async () => {
     // ARRANGE

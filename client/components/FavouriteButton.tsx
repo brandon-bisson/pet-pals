@@ -14,10 +14,6 @@ export function FavouriteButton({ petId, isFavourite }: Props) {
   const label = favourite ? '⭐' : '☆'
   const nextFavourite = !favourite
 
-  if (isPending) {
-    return <p></p>
-  }
-
   function handleClick() {
     setFavourite(nextFavourite)
     mutate({ id: petId, isFavourite: nextFavourite })
@@ -28,6 +24,7 @@ export function FavouriteButton({ petId, isFavourite }: Props) {
       <button
         type="button"
         onClick={() => handleClick()}
+        disabled={isPending}
         className="inline-block rounded bg-primary px-6 pb-1.5 pt-2 text-sm font-medium uppercase text-white hover:bg-secondary disabled:cursor-not-allowed disabled:opacity-50"
       >
         {label}

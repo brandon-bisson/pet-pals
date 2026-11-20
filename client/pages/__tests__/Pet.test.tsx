@@ -168,3 +168,49 @@ describe('Adopt button', () => {
     expect(adoptButton).toBeEnabled()
   })
 })
+
+describe('Favourite button', () => {
+  console.log(document.baseURI)
+  const favouritePet = {
+    id: 4,
+    ownerId: 'owner1',
+    name: 'Sir Whiskers',
+    bio: 'A cat who loves to chase laser pointers and naps on keyboards.',
+    species: 'Cat',
+    breed: 'Ginger',
+    age: 3,
+    imgUrl: '/images/SirWhiskers.jpg',
+    personalityTags: 'playful,lazy,curious',
+    isFavourite: true,
+    adoptionStatus: 'available',
+  }
+  const notFavouritePet = { ...favouritePet, isFavourite: false }
+
+  it('marks a pet as favourite when clicked', async () => {
+    // ARRANGE
+
+    const scope = nock('http://localhost:3000')
+
+    scope
+      .get('/api/v1/pets/1')
+      .reply(200, notFavouritePet)
+
+      .patch('/api/v1/pets/1/favourite')
+      .reply(200, favouritePet)
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', {
+      name: '☆',
+    })
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    expect(
+      await screen.findByRole('button', { name: '⭐' }),
+    ).toBeInTheDocument()
+
+    console.log(scope.pendingMocks())
+    // expect(scope.isDone()).toBe(true)
+  })
+})

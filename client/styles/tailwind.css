@@ -29,11 +29,11 @@
     --input: 220, 13%, 91%;
 
     /* Pet-themed primary - Teal/Aqua */
-    --primary: 175, 74%, 37%; /* #14b89a - bright teal */
+    --primary: 175, 74%, 28%; /* darker teal: 5:1 with white (WCAG AA) */
     --primary-foreground: 0, 0%, 100%;
 
     /* Pet-themed secondary - Coral Orange */
-    --secondary: 14, 89%, 65%; /* #f58c59 - coral */
+    --secondary: 14, 80%, 45%; /* darker coral: 4.7:1 with white (WCAG AA) */
     --secondary-foreground: 0, 0%, 100%;
 
     /* Pet-themed accent - Playful Yellow */
@@ -44,7 +44,7 @@
     --destructive: 0, 84%, 60%;
     --destructive-foreground: 0, 0%, 100%;
 
-    --ring: 175, 74%, 37%;
+    --ring: 175, 74%, 28%;
 
     --radius: 0.75rem;
 

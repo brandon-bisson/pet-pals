@@ -194,7 +194,7 @@ export function DesktopLink({
   return (
     <Link
       to={to}
-      className="rounded-md px-2 py-2 font-header text-base font-bold text-white transition-colors hover:bg-blue lg:px-4 lg:text-xl"
+      className="inline-flex min-h-11 items-center rounded-md px-2 py-2 font-header text-base font-bold text-white transition-colors hover:bg-blue focus:outline-none focus-visible:ring-4 focus-visible:ring-white lg:px-4 lg:text-xl"
     >
       {children}
     </Link>

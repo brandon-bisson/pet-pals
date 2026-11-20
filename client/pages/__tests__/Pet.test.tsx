@@ -170,7 +170,6 @@ describe('Adopt button', () => {
 })
 
 describe('Favourite button', () => {
-  console.log(document.baseURI)
   const favouritePet = {
     id: 4,
     ownerId: 'owner1',
@@ -209,8 +208,5 @@ describe('Favourite button', () => {
     expect(
       await screen.findByRole('button', { name: '⭐' }),
     ).toBeInTheDocument()
-
-    console.log(scope.pendingMocks())
-    // expect(scope.isDone()).toBe(true)
   })
 })

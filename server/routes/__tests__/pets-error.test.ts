@@ -34,3 +34,28 @@ describe('GET /random?count=', () => {
     expect(console.error).toHaveBeenCalledWith('random failed')
   })
 })
+
+describe('PUT /api/v1/pets/:id', () => {
+  it('returns 500 when the db fails', async () => {
+    vi.spyOn(db, 'updatePet').mockImplementation(() => {
+      throw new Error('update failed')
+    })
+    vi.spyOn(console, 'error').mockImplementation(() => {})
+
+    const res = await request(server).put('/api/v1/pets/1').field({
+      ownerId: 'owner1',
+      name: 'Lord Whiskers',
+      bio: 'bio',
+      species: 'Cat',
+      breed: 'Ginger',
+      age: '4',
+      // Sending imgUrl (as the edit form does) skips the getPetById fallback,
+      // which this file's module mock would otherwise resolve to undefined → 404
+      imgUrl: '/images/SirWhiskers.jpg',
+    })
+
+    expect(res.status).toBe(StatusCodes.INTERNAL_SERVER_ERROR)
+    expect(res.body.error).toEqual('Failed to update Pet')
+    expect(console.error).toHaveBeenCalledWith('update failed')
+  })
+})

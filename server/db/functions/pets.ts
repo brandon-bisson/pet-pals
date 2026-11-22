@@ -123,7 +123,22 @@ export async function addPet(petData: PetData) {
  * Update an existing pet
  */
 export async function updatePet(id: number, petData: PetData) {
-  return
+  const updatedRows = await db('pets')
+    .where({ id })
+    .update({
+      owner_id: petData.ownerId,
+      name: petData.name,
+      bio: petData.bio,
+      species: petData.species,
+      breed: petData.breed,
+      age: petData.age,
+      img_url: petData.imgUrl || '/images/Default.webp',
+      personality_tags: petData.personalityTags,
+      is_favourite: petData.isFavourite,
+    })
+
+  if (updatedRows === 0) return undefined
+  return getPetById(id)
 }
 
 /**

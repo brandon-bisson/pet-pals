@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
@@ -43,6 +43,14 @@ function Pet() {
           petName={pet.name}
           isFavourite={pet.isFavourite}
         />
+        <div>
+          <Link
+            to={`/pets/${pet.id}/edit`}
+            className="inline-block rounded bg-primary px-6 pb-1.5 pt-2 text-sm font-medium uppercase text-white hover:bg-secondary"
+          >
+            Update
+          </Link>
+        </div>
       </div>
     </>
   )

@@ -1,6 +1,12 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import connection from '../../connection.ts'
-import { getPetById, adoptPetById, addPet, toggleFavourite } from '../pets.ts'
+import {
+  getPetById,
+  adoptPetById,
+  addPet,
+  toggleFavourite,
+  updatePet,
+} from '../pets.ts'
 
 beforeAll(async () => {
   await connection.migrate.latest()
@@ -78,6 +84,38 @@ describe('addPet', () => {
     const pet = await getPetById(id)
     expect(pet?.name).toBe('Sergeant Snuffles')
     expect(pet?.adoptionStatus).toBe('available')
+  })
+})
+
+describe('updatePet', () => {
+  it('updates the pet and returns the updated pet', async () => {
+    // ARRANGE
+    const existing = await getPetById(1)
+    const changes = {
+      ownerId: existing!.ownerId,
+      name: 'Lord Whiskers',
+      bio: existing!.bio,
+      species: existing!.species,
+      breed: existing!.breed,
+      age: 7,
+      imgUrl: existing!.imgUrl,
+      personalityTags: existing!.personalityTags,
+      isFavourite: true,
+    }
+
+    // ACT
+    const pet = await updatePet(1, changes)
+
+    // ASSERT
+    expect(pet?.name).toBe('Lord Whiskers')
+    expect(pet?.age).toBe(7)
+    expect((await getPetById(1))?.name).toBe('Lord Whiskers')
+  })
+
+  it('returns undefined when the pet does not exist', async () => {
+    const existing = await getPetById(1)
+    const pet = await updatePet(9999, { ...existing!, isFavourite: false })
+    expect(pet).toBeUndefined()
   })
 })
 

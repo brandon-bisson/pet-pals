@@ -6,12 +6,12 @@ const baseUrl = new URL('/api/v1/owners', document.baseURI)
 
 // Feature 7: Owner Page
 export async function getOwnerById(id: string) {
-  // TODO: Implement this function
-  return {} as Owner
+  const res = await request.get(`${baseUrl}/${id}`)
+  return res.body as Owner
 }
 
 // Feature 7: Owner Page
 export async function getPetsByOwnerId(ownerId: string) {
-  // TODO: Implement this function
-  return [] as Pet[]
+  const res = await request.get(`${baseUrl}/${ownerId}/pets`)
+  return res.body as Pet[]
 }

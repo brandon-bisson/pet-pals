@@ -168,3 +168,68 @@ describe('Adopt button', () => {
     expect(adoptButton).toBeEnabled()
   })
 })
+
+describe('Favourite button', () => {
+  const favouritePet = {
+    id: 1,
+    ownerId: 'owner1',
+    name: 'Sir Whiskers',
+    bio: 'A cat who loves to chase laser pointers and naps on keyboards.',
+    species: 'Cat',
+    breed: 'Ginger',
+    age: 3,
+    imgUrl: '/images/SirWhiskers.jpg',
+    personalityTags: 'playful,lazy,curious',
+    isFavourite: true,
+    adoptionStatus: 'available',
+  }
+  const notFavouritePet = { ...favouritePet, isFavourite: false }
+
+  it('marks a pet as favourite when clicked', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .get('/api/v1/pets/1')
+      .reply(200, notFavouritePet)
+      .patch('/api/v1/pets/1/favourite')
+      .reply(200, favouritePet)
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', {
+      name: 'Add Sir Whiskers to favourites',
+    })
+
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    const updated = await screen.findByRole('button', {
+      name: 'Remove Sir Whiskers from favourites',
+    })
+    expect(updated).toHaveAttribute('aria-pressed', 'true')
+  })
+
+  it('rolls back the star when the request fails', async () => {
+    // ARRANGE
+    nock('http://localhost:3000')
+      .get('/api/v1/pets/1')
+      .reply(200, notFavouritePet)
+      .patch('/api/v1/pets/1/favourite')
+      .reply(500)
+
+    const { user, ...screen } = renderRoute('/pets/1')
+    const button = await screen.findByRole('button', {
+      name: 'Add Sir Whiskers to favourites',
+    })
+
+    // ACT
+    await user.click(button)
+
+    // ASSERT
+    expect(
+      await screen.findByText('Can not favourite, please try again.'),
+    ).toBeInTheDocument()
+    expect(
+      screen.getByRole('button', { name: 'Add Sir Whiskers to favourites' }),
+    ).toHaveAttribute('aria-pressed', 'false')
+  })
+})

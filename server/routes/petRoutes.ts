@@ -1,27 +1,13 @@
 import express from 'express'
-import * as db from '../db/functions/pets'
 import multer from 'multer'
 
-import fs from 'node:fs/promises'
-
-async function removeUpload(file?: Express.Multer.File) {
-  if (file) await fs.unlink(file.path).catch(() => {})
-}
+import * as db from '../db/functions/pets'
+import { uploadImage, deleteImage } from '../lib/cloudinary'
 
 const str = (v: unknown) => (typeof v === 'string' ? v.trim() : '')
 
-const storage = multer.diskStorage({
-  destination: (req, file, cb) => {
-    cb(null, './public/images')
-  },
-  filename: (req, file, cb) => {
-    const safeName = file.originalname.replace(/[^a-zA-Z0-9._-]/g, '_')
-    cb(null, `${Date.now()}-${safeName}`)
-  },
-})
-
 const upload = multer({
-  storage,
+  storage: multer.memoryStorage(),
   limits: { fileSize: 5 * 1024 * 1024 }, // 5MB
   fileFilter: (req, file, cb) => {
     if (file.mimetype.startsWith('image/')) cb(null, true)
@@ -61,8 +47,25 @@ router.get('/random', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    // TODO: Implement this route
-    const pets = await db.getPets()
+    const criteria = {
+      species:
+        typeof req.query.species === 'string' ? req.query.species : undefined,
+      breed: typeof req.query.breed === 'string' ? req.query.breed : undefined,
+      age:
+        typeof req.query.age === 'string' &&
+        req.query.age.trim() !== '' &&
+        Number.isInteger(Number(req.query.age))
+          ? Number(req.query.age)
+          : undefined,
+      isFavourite:
+        req.query.isFavourite === 'true'
+          ? true
+          : req.query.isFavourite === 'false'
+            ? false
+            : undefined,
+    }
+
+    const pets = await db.getPets(criteria)
     res.status(200).json(pets)
   } catch (error) {
     if (error instanceof Error) {
@@ -143,6 +146,7 @@ router.post(
     })
   },
   async (req, res) => {
+    let publicId: string | undefined
     try {
       const age = Number(req.body.age)
       if (
@@ -153,9 +157,16 @@ router.post(
         !Number.isInteger(age) ||
         age < 0
       ) {
-        await removeUpload(req.file)
         res.status(400).json({ error: 'Invalid pet data' })
         return
+      }
+
+      // Upload only after validation passes, so bad requests never create an image
+      let imgUrl = str(req.body.imgUrl)
+      if (req.file) {
+        const image = await uploadImage(req.file)
+        imgUrl = image.url
+        publicId = image.publicId
       }
 
       const petData = {
@@ -165,9 +176,7 @@ router.post(
         species: str(req.body.species),
         breed: str(req.body.breed),
         age,
-        imgUrl: req.file
-          ? `/images/${req.file.filename}`
-          : str(req.body.imgUrl),
+        imgUrl,
         personalityTags: str(req.body.personalityTags),
         isFavourite: req.body.isFavourite === 'true',
       }
@@ -176,7 +185,8 @@ router.post(
       const newPet = await db.getPetById(id)
       res.status(201).json(newPet)
     } catch (error) {
-      await removeUpload(req.file)
+      // If the DB insert failed after uploading, remove the image from Cloudinary
+      if (publicId) await deleteImage(publicId)
       if (error instanceof Error) {
         console.error(error.message)
       } else {

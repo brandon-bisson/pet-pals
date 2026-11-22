@@ -17,13 +17,14 @@ export interface Pet extends PetData {
   updatedAt?: string
 }
 
+export interface PetSuggestion {
+  pet: Pet
+  similarityScore: number
+}
+
 export interface PetSearchCriteria {
   species?: string
   breed?: string
   age?: number
-}
-
-export interface PetSuggestion {
-  pet: Pet
-  similarityScore: number
+  isFavourite?: boolean
 }

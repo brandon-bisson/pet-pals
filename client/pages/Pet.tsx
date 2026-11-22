@@ -1,4 +1,4 @@
-import { useParams } from 'react-router-dom'
+import { Link, useParams } from 'react-router-dom'
 
 import Card from '@/components/Card'
 import PageTitle from '@/components/PageTitle'
@@ -36,7 +36,15 @@ function Pet() {
       <PageTitle title="Pet" />
       <div className="justify-center flex">
         <Card pet={pet} onClick={() => {}} />
-        <AdoptButton petId={pet.id} adoptionStatus={pet.adoptionStatus} />
+        <div className="flex flex-col gap-2">
+          <AdoptButton petId={pet.id} adoptionStatus={pet.adoptionStatus} />
+          <Link
+            to={`/pets/${pet.id}/edit`}
+            className="inline-block rounded bg-primary px-6 pb-1.5 pt-2 text-center text-sm font-medium uppercase text-white hover:bg-secondary"
+          >
+            Update
+          </Link>
+        </div>
       </div>
     </>
   )

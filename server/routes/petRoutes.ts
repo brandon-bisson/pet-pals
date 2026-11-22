@@ -202,19 +202,81 @@ router.post(
  * Feature 10: Update Pet Profile
  * Update an existing pet
  */
-router.put('/:id', async (req, res) => {
-  try {
-    // TODO: Implement this route with db.updatePet
-    res.status(501).json({ message: 'Not implemented yet' })
-  } catch (error) {
-    if (error instanceof Error) {
-      console.error(error.message)
-    } else {
-      console.error('unknown error while updating Pet')
+router.put(
+  '/:id',
+  (req, res, next) => {
+    upload.single('uploaded_file')(req, res, (err) => {
+      if (err) {
+        console.error(err instanceof Error ? err.message : err)
+        res.status(400).json({ error: 'Invalid image upload' })
+        return
+      }
+      next()
+    })
+  },
+  async (req, res) => {
+    let publicId: string | undefined
+    try {
+      const id = Number(req.params.id)
+      if (!Number.isInteger(id)) {
+        res.status(400).json({ error: 'Invalid pet id' })
+        return
+      }
+
+      const age = Number(req.body.age)
+      if (
+        !req.body.ownerId?.trim() ||
+        !req.body.name?.trim() ||
+        !req.body.breed?.trim() ||
+        !req.body.bio?.trim() ||
+        !Number.isInteger(age) ||
+        age < 0
+      ) {
+        res.status(400).json({ error: 'Invalid pet data' })
+        return
+      }
+
+      // Upload only after validation passes, so bad requests never create an image.
+      // Without a new file, the form sends the pet's current imgUrl.
+      let imgUrl = str(req.body.imgUrl)
+      if (req.file) {
+        const image = await uploadImage(req.file)
+        imgUrl = image.url
+        publicId = image.publicId
+      }
+
+      const petData = {
+        ownerId: str(req.body.ownerId),
+        name: str(req.body.name),
+        bio: str(req.body.bio),
+        species: str(req.body.species),
+        breed: str(req.body.breed),
+        age,
+        imgUrl,
+        personalityTags: str(req.body.personalityTags),
+        isFavourite: req.body.isFavourite === 'true',
+      }
+
+      const updatedPet = await db.updatePet(id, petData)
+      if (!updatedPet) {
+        if (publicId) await deleteImage(publicId)
+        res.status(404).json({ error: 'Pet not found' })
+        return
+      }
+
+      res.status(200).json(updatedPet)
+    } catch (error) {
+      // If the DB update failed after uploading, remove the image from Cloudinary
+      if (publicId) await deleteImage(publicId)
+      if (error instanceof Error) {
+        console.error(error.message)
+      } else {
+        console.error('unknown error while updating Pet')
+      }
+      res.status(500).json({ error: 'Failed to update Pet' })
     }
-    res.status(500).json({ error: 'Failed to update Pet' })
-  }
-})
+  },
+)
 
 /**
  * PATCH /api/v1/pets/:id/favourite

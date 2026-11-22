@@ -254,3 +254,66 @@ describe('GET', () => {
     )
   })
 })
+
+describe('PUT /api/v1/pets/:id', () => {
+  const validFields = {
+    ownerId: 'owner1',
+    name: 'Lord Whiskers',
+    bio: 'Now with a fancier title.',
+    species: 'Cat',
+    breed: 'Ginger',
+    age: '4',
+    personalityTags: 'regal,lazy',
+    isFavourite: 'true',
+  }
+
+  it('updates a pet and returns 200 with the updated pet', async () => {
+    const res = await request(server).put('/api/v1/pets/1').field(validFields)
+
+    expect(res.status).toBe(StatusCodes.OK)
+    expect(res.body).toEqual(
+      expect.objectContaining({ id: 1, name: 'Lord Whiskers', age: 4 }),
+    )
+  })
+
+  it('keeps the existing image when no new image is sent', async () => {
+    const before = await request(server).get('/api/v1/pets/1')
+    const res = await request(server)
+      .put('/api/v1/pets/1')
+      .field({ ...validFields, imgUrl: before.body.imgUrl })
+
+    expect(res.body.imgUrl).toBe(before.body.imgUrl)
+  })
+
+  it('uploads a new image when a file is attached', async () => {
+    const res = await request(server)
+      .put('/api/v1/pets/1')
+      .field(validFields)
+      .attach('uploaded_file', Buffer.from('fake'), {
+        filename: 'pet.png',
+        contentType: 'image/png',
+      })
+
+    expect(res.status).toBe(StatusCodes.OK)
+    expect(uploadImage).toHaveBeenCalled()
+    expect(res.body.imgUrl).toBe(
+      'https://res.cloudinary.com/demo/image/upload/petpals/test.png',
+    )
+  })
+
+  it('returns 400 for invalid data', async () => {
+    const res = await request(server)
+      .put('/api/v1/pets/1')
+      .field({ ...validFields, name: '' })
+
+    expect(res.status).toBe(StatusCodes.BAD_REQUEST)
+  })
+
+  it('returns 404 when the pet does not exist', async () => {
+    const res = await request(server)
+      .put('/api/v1/pets/9999')
+      .field(validFields)
+
+    expect(res.status).toBe(StatusCodes.NOT_FOUND)
+  })
+})

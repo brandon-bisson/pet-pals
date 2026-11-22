@@ -82,17 +82,19 @@ export async function adoptPetById(id: number) {
  * Add a new pet
  */
 export async function addPet(petData: PetData) {
-  const [id] = await db('pets').insert({
-    owner_id: petData.ownerId,
-    name: petData.name,
-    bio: petData.bio,
-    species: petData.species,
-    breed: petData.breed,
-    age: petData.age,
-    img_url: petData.imgUrl || '/images/Default.webp',
-    personality_tags: petData.personalityTags,
-    is_favourite: petData.isFavourite,
-  })
+  const [{ id }] = await db('pets')
+    .insert({
+      owner_id: petData.ownerId,
+      name: petData.name,
+      bio: petData.bio,
+      species: petData.species,
+      breed: petData.breed,
+      age: petData.age,
+      img_url: petData.imgUrl || '/images/Default.webp',
+      personality_tags: petData.personalityTags,
+      is_favourite: petData.isFavourite,
+    })
+    .returning('id')
   return id as number
 }
 

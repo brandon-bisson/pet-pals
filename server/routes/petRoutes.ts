@@ -223,12 +223,14 @@ router.put(
         return
       }
 
-      const age = Number(req.body.age)
+      const ageInput = String(req.body.age ?? '').trim()
+      const age = Number(ageInput)
       if (
         !req.body.ownerId?.trim() ||
         !req.body.name?.trim() ||
         !req.body.breed?.trim() ||
         !req.body.bio?.trim() ||
+        ageInput === '' ||
         !Number.isInteger(age) ||
         age < 0
       ) {
@@ -239,6 +241,14 @@ router.put(
       // Upload only after validation passes, so bad requests never create an image.
       // Without a new file, the form sends the pet's current imgUrl.
       let imgUrl = str(req.body.imgUrl)
+      if (!imgUrl && !req.file) {
+        const existing = await db.getPetById(id)
+        if (!existing) {
+          res.status(404).json({ error: 'Pet not found' })
+          return
+        }
+        imgUrl = existing.imgUrl
+      }
       if (req.file) {
         const image = await uploadImage(req.file)
         imgUrl = image.url
@@ -267,7 +277,11 @@ router.put(
       res.status(200).json(updatedPet)
     } catch (error) {
       // If the DB update failed after uploading, remove the image from Cloudinary
-      if (publicId) await deleteImage(publicId)
+      if (publicId) {
+        await deleteImage(publicId).catch((cleanupError) =>
+          console.error(cleanupError),
+        )
+      }
       if (error instanceof Error) {
         console.error(error.message)
       } else {

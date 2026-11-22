@@ -49,6 +49,9 @@ describe('PUT /api/v1/pets/:id', () => {
       species: 'Cat',
       breed: 'Ginger',
       age: '4',
+      // Sending imgUrl (as the edit form does) skips the getPetById fallback,
+      // which this file's module mock would otherwise resolve to undefined → 404
+      imgUrl: '/images/SirWhiskers.jpg',
     })
 
     expect(res.status).toBe(StatusCodes.INTERNAL_SERVER_ERROR)

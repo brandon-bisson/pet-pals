@@ -285,6 +285,22 @@ describe('PUT /api/v1/pets/:id', () => {
     expect(res.body.imgUrl).toBe(before.body.imgUrl)
   })
 
+  it('falls back to the existing image when no imgUrl or file is sent', async () => {
+    const before = await request(server).get('/api/v1/pets/1')
+    const res = await request(server).put('/api/v1/pets/1').field(validFields)
+
+    expect(res.status).toBe(StatusCodes.OK)
+    expect(res.body.imgUrl).toBe(before.body.imgUrl)
+  })
+
+  it('returns 400 when age is empty', async () => {
+    const res = await request(server)
+      .put('/api/v1/pets/1')
+      .field({ ...validFields, age: '' })
+
+    expect(res.status).toBe(StatusCodes.BAD_REQUEST)
+  })
+
   it('uploads a new image when a file is attached', async () => {
     const res = await request(server)
       .put('/api/v1/pets/1')

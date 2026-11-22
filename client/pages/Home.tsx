@@ -21,6 +21,8 @@ function Home() {
         Sorry, we couldn&apos;t load the pets. Please try again later.
       </p>
     )
+  } else if (pets.length === 0) {
+    return <p className="p-8 text-center">No pets found.</p>
   }
 
   const settings = {

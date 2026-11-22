@@ -1,5 +1,5 @@
 import db from '../connection'
-import { Pet, PetData, PetSuggestion } from '@models/pets'
+import { Pet, PetData, PetSuggestion, PetSearchCriteria } from '@models/pets'
 
 // Basic columns to select from the pets table
 const petColumns = [
@@ -32,8 +32,27 @@ export async function getRandomPets(count: number) {
  * Feature 2 & 3: Home Page with Pet Carousel / Pet Search and Filtering
  * Get all pets
  */
-export async function getPets() {
-  const result = await db('pets').select([...petColumns])
+export async function getPets(criteria: PetSearchCriteria = {}) {
+  let query = db('pets')
+
+  if (criteria.species) {
+    query = query.whereRaw('LOWER(species) = LOWER(?)', [criteria.species])
+  }
+
+  if (criteria.breed) {
+    query = query.where('breed', criteria.breed)
+  }
+
+  if (criteria.age !== undefined) {
+    query = query.where('age', criteria.age)
+  }
+
+  if (criteria.isFavourite !== undefined) {
+    query = query.where('is_favourite', criteria.isFavourite)
+  }
+  // .join('owners', 'owners.id', 'pets.owner_id')
+
+  const result = await query.select(...petColumns)
   return result as Pet[]
 }
 

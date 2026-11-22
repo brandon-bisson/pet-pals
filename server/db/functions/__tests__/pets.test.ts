@@ -1,6 +1,6 @@
 import { describe, it, expect, beforeAll, beforeEach, afterAll } from 'vitest'
 import connection from '../../connection.ts'
-import { getPetById, adoptPetById, addPet } from '../pets.ts'
+import { getPetById, adoptPetById, addPet, toggleFavourite } from '../pets.ts'
 
 beforeAll(async () => {
   await connection.migrate.latest()
@@ -78,5 +78,21 @@ describe('addPet', () => {
     const pet = await getPetById(id)
     expect(pet?.name).toBe('Sergeant Snuffles')
     expect(pet?.adoptionStatus).toBe('available')
+  })
+})
+
+describe('favouritePet', () => {
+  it('updates the is_favourite column for a pet', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+    const isFavourite = true
+
+    // ACT
+    const pet = await toggleFavourite(id, isFavourite)
+
+    // ASSERT
+    expect(pet?.id).toBe(1)
+    expect(pet?.isFavourite).toBe(1)
   })
 })

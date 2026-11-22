@@ -223,8 +223,22 @@ router.put('/:id', async (req, res) => {
  */
 router.patch('/:id/favourite', async (req, res) => {
   try {
-    // TODO: Implement this route
-    res.status(501).json({ message: 'Not implemented yet' })
+    const id = Number(req.params.id)
+    const isFavourite = req.body.isFavourite
+
+    if (typeof isFavourite !== 'boolean') {
+      res.status(400).json({ error: 'isFavourite must be true or false' })
+      return
+    }
+
+    const pet = await db.toggleFavourite(id, isFavourite)
+
+    if (!pet) {
+      res.status(404).json({ error: 'Pet not found' })
+      return
+    }
+
+    res.json(pet)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)

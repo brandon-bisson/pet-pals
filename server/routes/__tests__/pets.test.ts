@@ -103,6 +103,57 @@ describe('PATCH /:id', () => {
   })
 })
 
+describe('PATCH /:id/favourite', () => {
+  it('will send an api Patch request to update isFavourite to TRUE, and return data with the updated isFavourite to TRUE', async () => {
+    // ARRANGE
+    // pet 1 is seeded as 'available'
+    const id = 1
+
+    // ACT
+    const res = await request(server)
+      .patch(`/api/v1/pets/${id}/favourite`)
+      .send({ isFavourite: true })
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.isFavourite).toBe(1)
+  })
+  it('will send an api Patch request to update isFavourite to FALSE, and return data confirming our API changed it to FALSE', async () => {
+    // ARRANGE
+    const id = 1
+    await request(server)
+      .patch(`/api/v1/pets/${id}/favourite`)
+      .send({ isFavourite: true })
+
+    // ACT
+    const res = await request(server)
+      .patch(`/api/v1/pets/${id}/favourite`)
+      .send({ isFavourite: false })
+
+    // ASSERT
+    expect(res.statusCode).toBe(StatusCodes.OK)
+    expect(res.body.id).toBe(1)
+    expect(res.body.isFavourite).toBe(0)
+  })
+
+  it('returns 400 when isFavourite is missing or not a boolean', async () => {
+    const res = await request(server)
+      .patch('/api/v1/pets/1/favourite')
+      .send({ isFavourite: 'yes' })
+
+    expect(res.statusCode).toBe(StatusCodes.BAD_REQUEST)
+  })
+
+  it('returns 404 when the pet does not exist', async () => {
+    const res = await request(server)
+      .patch('/api/v1/pets/9999/favourite')
+      .send({ isFavourite: true })
+
+    expect(res.statusCode).toBe(StatusCodes.NOT_FOUND)
+  })
+})
+
 describe('GET /:id', () => {
   it('gets a pet by id', async () => {
     // ARRANGE

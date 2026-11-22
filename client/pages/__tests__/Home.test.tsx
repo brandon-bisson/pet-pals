@@ -39,7 +39,7 @@ describe('Home page tests', () => {
     const screen = renderRoute(`/`)
 
     // ASSERT
-    const img = await screen.findByAltText(mockPet.name)
+    const img = await screen.findByAltText('Sir Whiskers, a ginger cat')
     expect(img).toBeInTheDocument()
     const name = await screen.findByText(mockPet.name)
     expect(name).toBeInTheDocument()
@@ -60,7 +60,7 @@ describe('Home page tests', () => {
     const screen = renderRoute(`/`)
 
     // ASSERT
-    const loading = await screen.findByText('LOADING!')
+    const loading = await screen.findByText(/loading pets/i)
     expect(loading).toBeInTheDocument()
   })
 })

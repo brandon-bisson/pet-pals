@@ -39,7 +39,10 @@ export default function Card({ pet, onClick }: Props) {
   }
 
   return (
-    <div className="group relative mt-24 w-full max-w-sm" style={{ perspective: '1000px' }}>
+    <div
+      className="group relative mt-24 w-full max-w-sm"
+      style={{ perspective: '1000px' }}
+    >
       <div className="absolute inset-0 opacity-60">
         <div
           className="h-full w-full rounded-3xl blur-2xl motion-safe:animate-pulse"
@@ -51,7 +54,7 @@ export default function Card({ pet, onClick }: Props) {
         onClick={onClick}
         onMouseMove={handleMouseMove}
         onMouseLeave={handleMouseLeave}
-        className="relative w-full rounded-3xl border-2 bg-slate-900 px-6 pb-6 pt-28 text-center text-white transition-transform duration-200 ease-out"
+        className="relative w-full rounded-3xl border-2 bg-slate-900 px-6 pb-6 pt-28 text-center text-white transition-transform duration-200 ease-out focus:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-4"
         style={{
           borderColor: colour,
           transformStyle: 'preserve-3d',
@@ -71,20 +74,23 @@ export default function Card({ pet, onClick }: Props) {
         >
           <img
             src={pet.imgUrl}
-            alt={pet.name}
+            alt={`${pet.name}, a ${pet.breed.toLowerCase()} ${pet.species.toLowerCase()}`}
             className="h-40 w-40 rounded-full border-4 object-cover transition duration-500 group-hover:-translate-y-3 group-hover:scale-110"
             style={{ borderColor: colour, boxShadow: `0 0 30px ${colour}` }}
           />
         </div>
 
         <div style={{ transform: 'translateZ(40px)' }}>
-          <h3
+          <h2
             className="text-3xl font-bold uppercase tracking-widest"
             style={{ textShadow: `0 0 12px ${colour}` }}
           >
             {pet.name}
-          </h3>
-          <p className="text-sm uppercase tracking-widest" style={{ color: colour }}>
+          </h2>
+          <p
+            className="text-sm uppercase tracking-widest"
+            style={{ color: colour }}
+          >
             {pet.species} · {pet.breed} · {getLifeStage(pet.age)}
           </p>
         </div>
@@ -105,7 +111,10 @@ export default function Card({ pet, onClick }: Props) {
                 <span
                   key={trait}
                   className="rounded-full bg-white/10 px-3 py-1 text-sm transition duration-500 group-hover:-translate-y-1"
-                  style={{ transitionDelay: `${index * 100}ms`, border: `1px solid ${colour}` }}
+                  style={{
+                    transitionDelay: `${index * 100}ms`,
+                    border: `1px solid ${colour}`,
+                  }}
                 >
                   {trait.trim()}
                 </span>

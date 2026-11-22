@@ -22,12 +22,12 @@ type Errors = Partial<Record<'name' | 'breed' | 'age' | 'bio', string>>
 
 function validate(form: PetData): Errors {
   const errors: Errors = {}
-  if (!form.name.trim()) errors.name = 'Name is required'
-  if (!form.breed.trim()) errors.breed = 'Breed is required'
-  if (!form.bio.trim()) errors.bio = 'Bio is required'
+  if (!form.name.trim()) errors.name = 'Please add a name.'
+  if (!form.breed.trim()) errors.breed = 'Please add a breed.'
+  if (!form.bio.trim()) errors.bio = 'Please tell us a bit about your pet.'
   const age = Number(form.age)
   if (String(form.age).trim() === '' || !Number.isInteger(age) || age < 0)
-    errors.age = 'Age must be 0 or more'
+    errors.age = 'Age must be a whole number, 0 or more.'
   return errors
 }
 
@@ -73,103 +73,155 @@ export default function AddPet() {
     })
   }
 
-  const inputClass = 'w-full border rounded p-2'
+  const labelClass = 'block font-medium'
+  const inputClass =
+    'mt-1 min-h-11 w-full rounded border p-2 focus:outline-none focus-visible:ring-4 focus-visible:ring-primary'
+  const errorClass = 'mt-1 text-[#b91c1c]' // dark red: passes contrast on the light background
 
   return (
     <>
-      <PageTitle title="Add New Pet" />
+      <PageTitle title="Add a Pet" />
       <form
         encType="multipart/form-data"
         onSubmit={handleSubmit}
         noValidate
-        className="mx-auto max-w-md flex flex-col gap-4 p-4"
+        className="mx-auto flex max-w-md flex-col gap-4 p-4"
       >
-        <label>
-          Name
+        <div>
+          <label htmlFor="name" className={labelClass}>
+            Name
+          </label>
           <input
+            id="name"
             name="name"
             value={form.name}
             onChange={handleChange}
+            aria-invalid={!!errors.name}
+            aria-describedby={errors.name ? 'name-error' : undefined}
             className={inputClass}
           />
-          {errors.name && <p className="text-red">{errors.name}</p>}
-        </label>
+          {errors.name && (
+            <p id="name-error" className={errorClass}>
+              {errors.name}
+            </p>
+          )}
+        </div>
 
-        <label>
-          Species
+        <div>
+          <label htmlFor="species" className={labelClass}>
+            Type of animal (e.g. dog, cat)
+          </label>
           <input
+            id="species"
             name="species"
             value={form.species}
             onChange={handleChange}
             className={inputClass}
           />
-        </label>
+        </div>
 
-        <label>
-          Breed
+        <div>
+          <label htmlFor="breed" className={labelClass}>
+            Breed
+          </label>
           <input
+            id="breed"
             name="breed"
             value={form.breed}
             onChange={handleChange}
+            aria-invalid={!!errors.breed}
+            aria-describedby={errors.breed ? 'breed-error' : undefined}
             className={inputClass}
           />
-          {errors.breed && <p className="text-red">{errors.breed}</p>}
-        </label>
+          {errors.breed && (
+            <p id="breed-error" className={errorClass}>
+              {errors.breed}
+            </p>
+          )}
+        </div>
 
-        <label>
-          Age
+        <div>
+          <label htmlFor="age" className={labelClass}>
+            Age (years)
+          </label>
           <input
+            id="age"
             name="age"
             type="number"
             min="0"
             value={form.age}
             onChange={handleChange}
+            aria-invalid={!!errors.age}
+            aria-describedby={errors.age ? 'age-error' : undefined}
             className={inputClass}
           />
-          {errors.age && <p className="text-red">{errors.age}</p>}
-        </label>
+          {errors.age && (
+            <p id="age-error" className={errorClass}>
+              {errors.age}
+            </p>
+          )}
+        </div>
 
-        <label>
-          Bio
+        <div>
+          <label htmlFor="bio" className={labelClass}>
+            About your pet
+          </label>
           <textarea
+            id="bio"
             name="bio"
             value={form.bio}
             onChange={handleChange}
+            aria-invalid={!!errors.bio}
+            aria-describedby={errors.bio ? 'bio-error' : undefined}
             className={inputClass}
           />
-          {errors.bio && <p className="text-red">{errors.bio}</p>}
-        </label>
+          {errors.bio && (
+            <p id="bio-error" className={errorClass}>
+              {errors.bio}
+            </p>
+          )}
+        </div>
 
-        <label>
-          Personality tags (comma separated)
+        <div>
+          <label htmlFor="personalityTags" className={labelClass}>
+            Personality (words separated by commas)
+          </label>
           <input
+            id="personalityTags"
             name="personalityTags"
             value={form.personalityTags}
             onChange={handleChange}
+            placeholder="e.g. playful, lazy, curious"
             className={inputClass}
           />
-        </label>
+        </div>
 
-        <label>
-          Image
+        <div>
+          <label htmlFor="uploaded_file" className={labelClass}>
+            Photo (optional)
+          </label>
           <input
+            id="uploaded_file"
             name="uploaded_file"
             type="file"
             accept="image/*"
             onChange={handleFileChange}
+            className="mt-1 min-h-11 w-full focus:outline-none focus-visible:ring-4 focus-visible:ring-primary"
           />
-        </label>
+        </div>
 
         {addPet.isError && (
-          <p className="text-red">Failed to add pet. Please try again.</p>
+          <p role="alert" className={errorClass}>
+            Sorry, we couldn&apos;t add your pet. Please try again.
+          </p>
         )}
 
         <button
           type="submit"
           disabled={addPet.isPending}
-          className="rounded bg-primary px-6 py-2 text-white uppercase hover:bg-secondary disabled:opacity-50"
+          className="min-h-11 rounded bg-primary px-6 py-3 uppercase text-white hover:bg-secondary focus:outline-none focus-visible:ring-4 focus-visible:ring-primary focus-visible:ring-offset-2 disabled:opacity-50"
         >
-          {addPet.isPending ? 'Adding...' : 'Add Pet'}
+          {addPet.isPending ? 'Adding your pet…' : 'Add my pet'}
         </button>
       </form>
     </>

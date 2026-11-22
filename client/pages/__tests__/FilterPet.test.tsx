@@ -53,13 +53,13 @@ describe('Gallery pet filtering', () => {
 
     const { user, ...screen } = renderRoute('/gallery')
 
-    expect(await screen.findByAltText(cat.name)).toBeInTheDocument()
-    expect(await screen.findByAltText(dog.name)).toBeInTheDocument()
+    expect(await screen.findByAltText(/Mittens/)).toBeInTheDocument()
+    expect(await screen.findByAltText(/Rover/)).toBeInTheDocument()
 
     await user.selectOptions(screen.getAllByRole('combobox')[0], 'dog')
 
-    await waitForElementToBeRemoved(() => screen.queryByAltText(cat.name))
-    expect(screen.getByAltText(dog.name)).toBeInTheDocument()
+    await waitForElementToBeRemoved(() => screen.queryByAltText(/Mittens/))
+    expect(screen.getByAltText(/Rover/)).toBeInTheDocument()
     expect(allPetsScope.isDone()).toBe(true)
     expect(filteredPetsScope.isDone()).toBe(true)
   })

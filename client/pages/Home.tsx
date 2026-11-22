@@ -10,18 +10,19 @@ import Slider from 'react-slick'
 // This is the starter Home page component
 // This will be fully implemented in Feature 2
 function Home() {
-  const { data: pets, isPending, isError, error } = useGetPets()
+  const { data: pets, isPending, isError } = useGetPets()
   const sliderRef = useRef<Slider | null>(null)
 
   if (isPending) {
-    return <h1>LOADING!</h1>
-  }
-
-  if (isError) {
-    return <p>Failed to load pets. Error: {error.message}</p>
-  }
-  if (pets.length === 0) {
-    return <p>No pets found.</p>
+    return <p className="p-8 text-center">Loading pets…</p>
+  } else if (isError) {
+    return (
+      <p className="p-8 text-center">
+        Sorry, we couldn&apos;t load the pets. Please try again later.
+      </p>
+    )
+  } else if (pets.length === 0) {
+    return <p className="p-8 text-center">No pets found.</p>
   }
 
   const settings = {
@@ -33,28 +34,31 @@ function Home() {
     slidesToScroll: 1,
   }
 
+  const arrowClasses =
+    'absolute top-1/2 z-10 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full bg-black/60 text-xl text-white hover:bg-black/80 focus:outline-none focus-visible:ring-4 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-slate-900'
+
   return (
     <>
       <PageTitle title="WELCOME TO HOME!" />
-      <div className="relative mx-auto max-w-4xl px-16">
+      <div className="relative mx-auto max-w-4xl px-14 pb-10 md:px-16">
         <button
           type="button"
-          aria-label="Previous slide"
+          aria-label="Previous pet"
           onClick={() => sliderRef.current?.slickPrev()}
-          className="absolute left-2 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
+          className={`${arrowClasses} left-1 md:left-2`}
         >
           ←
         </button>
 
         <Slider ref={sliderRef} {...settings}>
           {pets.map((pet) => (
-            <div key={pet.id}>
+            <div key={pet.id} className="pb-6">
               <img
                 src={pet.imgUrl}
-                alt={pet.name}
+                alt={`${pet.name}, a ${pet.breed.toLowerCase()} ${pet.species.toLowerCase()}`}
                 className="mx-auto w-full max-w-2xl"
               />
-              <h1 className="text-center">{pet.name}</h1>
+              <h2 className="mt-2 text-center text-lg font-bold">{pet.name}</h2>
               <p className="text-center">{pet.bio}</p>
             </div>
           ))}
@@ -62,9 +66,9 @@ function Home() {
 
         <button
           type="button"
-          aria-label="Next slide"
+          aria-label="Next pet"
           onClick={() => sliderRef.current?.slickNext()}
-          className="absolute right-2 top-1/2 z-10 -translate-y-1/2 cursor-pointer rounded-full bg-black/60 px-3 py-2 text-white hover:bg-black/80"
+          className={`${arrowClasses} right-1 md:right-2`}
         >
           →
         </button>

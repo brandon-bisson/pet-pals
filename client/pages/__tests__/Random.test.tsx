@@ -42,10 +42,12 @@ describe('Random pet rendering tests', () => {
     const screen = renderRoute(`/random`)
 
     // ASSERT
-    const name = await screen.findByRole('heading', { level: 3 })
+    const name = await screen.findByRole('heading', { level: 2 })
     expect(name).toHaveTextContent(mockPet.name)
 
-    const image = screen.getByRole('img', { name: mockPet.name })
+    const image = screen.getByRole('img', {
+      name: 'Sir Whiskers, a ginger cat',
+    })
     expect(image).toHaveAttribute('src', mockPet.imgUrl)
 
     expect(screen.getByText(mockPet.bio)).toBeInTheDocument()
@@ -105,7 +107,7 @@ describe('Random pet rendering tests', () => {
     const screen = renderRoute(`/random`)
 
     // ASSERT
-    const name = await screen.findByRole('heading', { level: 3 })
+    const name = await screen.findByRole('heading', { level: 2 })
     expect(name).toHaveTextContent(mockPet.name)
     expect(screen.getByText('No bio yet.')).toBeInTheDocument()
     expect(screen.queryByText(/playful/)).not.toBeInTheDocument()

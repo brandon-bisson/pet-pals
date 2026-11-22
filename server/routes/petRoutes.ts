@@ -47,8 +47,25 @@ router.get('/random', async (req, res) => {
  */
 router.get('/', async (req, res) => {
   try {
-    // TODO: Implement this route
-    const pets = await db.getPets()
+    const criteria = {
+      species:
+        typeof req.query.species === 'string' ? req.query.species : undefined,
+      breed: typeof req.query.breed === 'string' ? req.query.breed : undefined,
+      age:
+        typeof req.query.age === 'string' &&
+        req.query.age.trim() !== '' &&
+        Number.isInteger(Number(req.query.age))
+          ? Number(req.query.age)
+          : undefined,
+      isFavourite:
+        req.query.isFavourite === 'true'
+          ? true
+          : req.query.isFavourite === 'false'
+            ? false
+            : undefined,
+    }
+
+    const pets = await db.getPets(criteria)
     res.status(200).json(pets)
   } catch (error) {
     if (error instanceof Error) {

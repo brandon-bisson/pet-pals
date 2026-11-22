@@ -237,4 +237,20 @@ describe('GET', () => {
       ]),
     )
   })
+
+  it('filters pets by species and age', async () => {
+    const res = await request(server)
+      .get('/api/v1/pets')
+      .query({ species: 'dog', age: 2 })
+
+    expect(res.status).toBe(StatusCodes.OK)
+    expect(res.body).toHaveLength(1)
+    expect(res.body[0]).toEqual(
+      expect.objectContaining({
+        id: 2,
+        species: 'Dog',
+        age: 2,
+      }),
+    )
+  })
 })

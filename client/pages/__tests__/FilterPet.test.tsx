@@ -2,6 +2,7 @@
 
 import { afterEach, beforeAll, describe, expect, it } from 'vitest'
 import nock from 'nock'
+import { waitForElementToBeRemoved } from '@testing-library/react'
 import { renderRoute } from '../../test/setup.tsx'
 
 beforeAll(() => {
@@ -57,8 +58,8 @@ describe('Gallery pet filtering', () => {
 
     await user.selectOptions(screen.getAllByRole('combobox')[0], 'dog')
 
-    expect(await screen.findByAltText(dog.name)).toBeInTheDocument()
-    expect(screen.queryByAltText(cat.name)).not.toBeInTheDocument()
+    await waitForElementToBeRemoved(() => screen.queryByAltText(cat.name))
+    expect(screen.getByAltText(dog.name)).toBeInTheDocument()
     expect(allPetsScope.isDone()).toBe(true)
     expect(filteredPetsScope.isDone()).toBe(true)
   })

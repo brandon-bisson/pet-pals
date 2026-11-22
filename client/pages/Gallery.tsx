@@ -18,11 +18,12 @@ export default function Gallery() {
     isError,
     error,
   } = useGetPets({
-    species,
-    breed,
+    species: species || undefined,
+    breed: breed || undefined,
     age: Number.isInteger(ageFilter) ? ageFilter : undefined,
     isFavourite: isFavourite ? true : undefined,
   })
+  const { data: allPets = [] } = useGetPets()
 
   if (isPending) {
     return <h1>LOADING!</h1>
@@ -32,10 +33,10 @@ export default function Gallery() {
     return <p>Failed to load pets. Error: {error.message}</p>
   }
 
-  const speciesOptions = [...new Set(pets.map((pet) => pet.species))].sort()
+  const speciesOptions = [...new Set(allPets.map((pet) => pet.species))].sort()
   const breedOptions = [
     ...new Set(
-      pets
+      allPets
         .filter((pet) => !species || pet.species === species)
         .map((pet) => pet.breed),
     ),
@@ -49,7 +50,10 @@ export default function Gallery() {
         <div className="dropdown">
           <select
             value={species}
-            onChange={(event) => setSpecies(event.target.value)}
+            onChange={(event) => {
+              setSpecies(event.target.value)
+              setBreed('')
+            }}
           >
             <option value="">All species</option>
             {speciesOptions.map((option) => (

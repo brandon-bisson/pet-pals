@@ -38,7 +38,11 @@ function Pet() {
       <div className="justify-center flex">
         <Card pet={pet} onClick={() => {}} />
         <AdoptButton petId={pet.id} adoptionStatus={pet.adoptionStatus} />
-        <FavouriteButton petId={pet.id} isFavourite={pet.isFavourite} />
+        <FavouriteButton
+          petId={pet.id}
+          petName={pet.name}
+          isFavourite={pet.isFavourite}
+        />
       </div>
     </>
   )

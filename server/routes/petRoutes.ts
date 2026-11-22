@@ -226,9 +226,19 @@ router.patch('/:id/favourite', async (req, res) => {
     const id = Number(req.params.id)
     const isFavourite = req.body.isFavourite
 
-    const status = await db.toggleFavourite(id, isFavourite)
+    if (typeof isFavourite !== 'boolean') {
+      res.status(400).json({ error: 'isFavourite must be true or false' })
+      return
+    }
 
-    res.json(status)
+    const pet = await db.toggleFavourite(id, isFavourite)
+
+    if (!pet) {
+      res.status(404).json({ error: 'Pet not found' })
+      return
+    }
+
+    res.json(pet)
   } catch (error) {
     if (error instanceof Error) {
       console.error(error.message)
